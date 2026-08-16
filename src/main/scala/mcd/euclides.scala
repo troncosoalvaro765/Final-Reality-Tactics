@@ -20,14 +20,18 @@ import scala.io.StdIn.readInt
 
 @main def euclidesInteractivo(): Unit = {
   // Inicio de la zona donde deben editar el código
+  // Defino una función que calcule el mcd
   def mcd(a: Int, b: Int): Int ={
+    // Si b vale 0 terminó la recursión
     if b == 0 then
       a
+    // Si b != 0 tomo el resto entre a y b y llamo recursivamente  
     else
       val mod = a%b
       mcd(b, mod)
   }
-
+  
+  // Aquí empieza el programa
   println("Ingrese el primer número (0 para salir): ")
   val a = readInt()
   if a == 0 then
@@ -40,3 +44,4 @@ import scala.io.StdIn.readInt
 
   // Fin de la zona donde deben editar el código
 }
+
