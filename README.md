@@ -1,83 +1,33 @@
-# Tarea 0 | Entrega Final
+# Proyecto Semestral: Final Reality Tactics
 
-La idea de esta primera entrega es que se familiaricen con el lenguaje Scala, así como el manejo de Git, resolviendo un problema de programación sencillo.
+## Descripción del Proyecto
 
-## Problema: Encontrar el Máximo Común Divisor (mcd) entre dos números dados.
+Este repositorio contiene la plantilla base para el proyecto semestral del curso. El objetivo principal es desarrollar una versión simplificada de un juego de combate táctico, enfocado exclusivamente en la implementación de la lógica de negocio mediante el patrón arquitectónico **Modelo-Vista-Controlador (MVC)**. 
 
-El **Máximo Común Divisor (MCD)** de dos números enteros es el mayor número entero positivo que divide a ambos sin dejar residuo. Por ejemplo, el MCD de 12 y 8 es 4, ya que 4 es el mayor número que divide tanto a 12 como a 8.
+En particular, a lo largo del semestre trabajarán en la construcción del **Modelo** (las entidades del juego como personajes, armas, paneles y sus interacciones mediante acciones) y el **Controlador** (el motor lógico encargado de gestionar los turnos, flujo del juego y reglas, como `GameController`). No se implementará una Vista gráfica (frontend), por lo que todo se basará en código Scala puro.
 
-Para calcularlo, utilizaremos el **algoritmo de Euclides**, que se basa en la siguiente observación:
+## Referencia Visual
 
-> mcd(a, b) = mcd(b, a mod b)
+Aunque el proyecto se evaluará mediante pruebas unitarias y lógica de consola sin necesidad de conectarlo a una interfaz web, aquí tienen una imagen del "front-end" conceptual del juego. Esto les servirá para hacerse una idea de cómo deberían verse estructurados lógicamente el mapa (en base a paneles) y sus unidades a lo largo de las entregas:
 
-Es decir, el MCD de dos números es igual al MCD del segundo número y el resto de dividir el primero por el segundo. Cuando el resto es 0, el MCD es el último divisor no nulo.
+![resultado.jpg](resultado.jpg)
 
-**Ejemplo paso a paso:** mcd(12, 8)
-- mcd(12, 8) → mcd(8, 12 mod 8) = mcd(8, 4)
-- mcd(8, 4) → mcd(4, 8 mod 4) = mcd(4, 0)
-- Como el segundo valor es 0, el MCD es **4**.
+## Enunciado del Proyecto
 
-### Comportamiento esperado
+Las reglas completas del juego, las entidades requeridas y el detalle de cada entrega parcial y final pueden encontrarse en el enunciado oficial del proyecto.
 
-El programa debe ser **interactivo**: pedirle al usuario dos números, calcular el MCD entre ellos utilizando el algoritmo de Euclides, mostrar el resultado, y repetir el proceso. El programa termina cuando el usuario ingresa **0** como primer número.
+[Link de ucursos del enunciado](https://www.u-cursos.cl/ingenieria/2026/2/CC3002/1/material_docente/detalle?id=10946097)
 
-### Ejemplo de ejecución
+## ¿Qué se estará evaluando?
 
-```
-Ingrese el primer número (0 para salir): 12
-Ingrese el segundo número: 8
-El MCD de 12 y 8 es 4
+El trabajo a lo largo del semestre será evaluado principalmente en base a los siguientes tres pilares:
 
-Ingrese el primer número (0 para salir): 15
-Ingrese el segundo número: 5
-El MCD de 15 y 5 es 5
+1. **Diseño (50%)**: Se evaluará la calidad de su código, exigiendo que este cumpla con los principios de diseño orientado a objetos enseñados en el curso. Se espera un código extensible y con responsabilidades bien definidas.
+2. **Testing y Coverage (35%)**: Se evaluará que su código tenga pruebas automatizadas utilizando **MUnit** con una cobertura de al menos el 90% para obtener el puntaje completo. Las pruebas deben comprobar tanto los casos de uso esperados como los casos de borde (ej. fallos en restricciones de acciones).
+3. **Documentación (15%)**: Cada clase, interfaz (trait) y método público debe estar debidamente documentado usando el formato Scaladoc.
 
-Ingrese el primer número (0 para salir): 0
-Adiós!
-```
+## Cómo empezar
 
-## Git
-
-Para trabajar en esta tarea, deben crear una rama llamada `entrega-final-0` a partir de `main`
-
-Una vez que hayan terminado de implementar su solución, hagan commit y push de sus cambios en esa rama
-
-## Instrucciones de implementación
-
-El archivo que deben editar es:
-
-```
-src/main/scala/mcd/euclides.scala
-```
-
-Deben escribir su código **entre los comentarios de inicio y fin** que encontrarán en el archivo:
-
-```scala
-// Inicio de la zona donde deben editar el código
-
-// (su código va aquí)
-
-// Fin de la zona donde deben editar el código
-```
-
-Para ejecutar el programa y probar su solución, utilicen:
-
-```bash
-sbt run
-```
-
-## Entrega
-
-Para subir su entrega, deberán crear un **Pull Request** en GitHub desde la rama `entrega-final-0` hacia `main`, con el título **"Tarea 0 - Entrega Final"**.
-
-**IMPORTANTE: No hacer merge** del Pull Request. El cuerpo docente **solo revisará** la pull request realizada.
-
-Entregar por **U-Cursos** un archivo llamado `entrega-final-0.txt` que contenga:
-- Su nombre completo
-- El link al Pull Request
-   
-Este es el formato que deben seguir:
-```txt
-Nombre: Perico Los Palotes (lo cambian por su nombre)
-Pull Request: https://github.com/... (completan los "..." con el resto del link)
-```
+1. Lean detenidamente el enunciado principal del proyecto.
+2. Exploren este código base. Encontrarán una clase inicial `GameController` en el paquete `controller` desde la cual podrán comenzar a articular su lógica.
+3. Asegúrense de usar herramientas de control de versiones (Git) de manera constante, documentando adecuadamente sus avances mediante *commits*.

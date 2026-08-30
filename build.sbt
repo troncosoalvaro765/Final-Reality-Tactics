@@ -4,7 +4,7 @@ ThisBuild / scalaVersion := "3.8.2"
 
 lazy val root = (project in file("."))
   .settings(
-    name := "cc3002-project-template",
+    name := "cc3002-project",
     idePackagePrefix := Some("cl.uchile.dcc")
   )
 
