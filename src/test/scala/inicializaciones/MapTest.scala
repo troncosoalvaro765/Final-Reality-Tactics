@@ -1,5 +1,5 @@
 package cl.uchile.dcc.inicializaciones
 
-class PersonajeTest {
+class mapTest {
 
 }
