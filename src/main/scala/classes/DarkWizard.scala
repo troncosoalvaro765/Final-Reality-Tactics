@@ -1,17 +1,17 @@
 package cl.uchile.dcc
-package clases
+package classes
 
-import utilizables.armas.Arco
-import cl.uchile.dcc.utilizables.Utilizable // Esta notacion la puso sola IntelliJ
+import cl.uchile.dcc.items.Item
+import cl.uchile.dcc.items.weapons.Wand
 
-class Arquero extends Clase {
+class MagoNegro extends EntClass {
   // Valores Iniciales de la clase (A implementar luego, por ahora todos son 1 pero podrían variar)
   var hp: Int = 1
   var defensa: Int = 1
   var peso: Double = 1.0
-  var arma: Utilizable = new Arco("Arco") // Arma inicial de la clase
+  var arma: Item = new Wand("Varita") // Arma inicial de la clase
 
-  override def getArma: Utilizable = {
+  override def getArma: Item = {
     arma
   }
 

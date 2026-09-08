@@ -1,17 +1,17 @@
 package cl.uchile.dcc
-package clases
+package classes
 
-import cl.uchile.dcc.utilizables.Utilizable
-import cl.uchile.dcc.utilizables.armas.Varita
+import cl.uchile.dcc.items.Item
+import cl.uchile.dcc.items.weapons.Staff
 
-class MagoNegro extends Clase {
+class MagoBlanco extends EntClass {
   // Valores Iniciales de la clase (A implementar luego, por ahora todos son 1 pero podrían variar)
   var hp: Int = 1
   var defensa: Int = 1
   var peso: Double = 1.0
-  var arma: Utilizable = new Varita("Varita") // Arma inicial de la clase
+  var arma: Item = new Staff("Baston") // Arma inicial de la clase
 
-  override def getArma: Utilizable = {
+  override def getArma: Item = {
     arma
   }
 
