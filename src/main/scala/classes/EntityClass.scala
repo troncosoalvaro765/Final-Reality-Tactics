@@ -1,12 +1,12 @@
 package cl.uchile.dcc
 package classes
 
-import utilizables.Utilizable
+import items.Item
 
 trait EntClass {
   // Aquí irán las cosas que pueda hacer una clase (Aún no hay nada)
-  def getArma: Utilizable
+  def getWeapon: Item
   def getHp: Int
-  def getDefensa: Int
-  def getPeso: Double
+  def getDefense: Int
+  def getWeight: Double
 }
