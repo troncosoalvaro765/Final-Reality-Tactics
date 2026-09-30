@@ -2,13 +2,14 @@ package cl.uchile.dcc
 package classes
 
 import cl.uchile.dcc.items.Item
-import cl.uchile.dcc.items.weapons.Staff
+import cl.uchile.dcc.items.weapons.{Staff, Weapon}
 
-class WhiteMage extends AEntityClass {
-  // Valores Iniciales de la clase (A implementar luego, por ahora todos son 1 pero podrían variar)
-  var hp: Int = 1
-  var defense: Int = 1
-  var weight: Double = 1.0
-  var weapon: Item = new Staff("Baston") // Arma inicial de la clase
-
+class WhiteMage extends MagicalClass {
+  // Starting values of the class
+  val name: String = "White Mage"
+  val hp: Int = 1
+  val defense: Int = 1
+  val mana: Int = 1
+  val weight: Double = 1.0
+  val weapon: Weapon = new Staff("Basic Staff")
 }

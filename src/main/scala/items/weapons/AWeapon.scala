@@ -2,9 +2,20 @@ package cl.uchile.dcc
 package items.weapons
 
 import items.Item
-import entities.Character
+import entities.{Character, Entity}
 
-abstract class AWeapon(val name: String) extends Item(name) {
-  var owner: Character = _ // Todas las armas tienen un dueño
-  // Aquí irán los métodos que compartan todas las armas sin importar el tipo
+import classes.Knight
+
+abstract class AWeapon extends Weapon {
+
+  var owner: Option[Entity] = None
+  
+  override def getOwner: Entity = owner.getOrElse(new Character("None", new Knight)) // This is temporary
+  override def getName: String = name
+  override def getAtk: Int = damage
+  override def getWeight: Double = weight
+
+  override def setOwner(assignedOwner: Entity): Unit = {
+    owner = Some(assignedOwner)
+  }
 }

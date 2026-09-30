@@ -1,9 +1,9 @@
 package cl.uchile.dcc
 package items.weapons
 
-import entities.Character
+import entities.Entity
 
-class Dagger(override val name: String) extends AbstractWeapon(name) {
+class Dagger(val name: String) extends AWeapon {
   val damage: Int = 1
   val weight: Double = 1.0
 }

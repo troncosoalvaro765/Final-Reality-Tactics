@@ -1,5 +1,6 @@
-package cl.uchile.dcc.classes
+package cl.uchile.dcc
+package classes
 
-trait MagicalClass {
-
+trait MagicalClass extends AEntityClass {
+  val mana: Int
 }

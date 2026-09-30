@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package items.potions
 
-class Strenght(nombre: String) extends APotion {
-
+class Strength(val name: String) extends APotion {
+  // Increases defense by 15%
 }

@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package items
 
-trait Item(nombre: String) {
-  def getNombre(): String =
-    this.nombre
+trait Item {
+  val name: String
+  def getName: String = name
 }

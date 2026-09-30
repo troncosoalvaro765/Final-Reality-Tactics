@@ -1,8 +1,10 @@
 package cl.uchile.dcc
-package actions
+package actions.itemActions
 
 import actions.itemActions.ItemAction
 
-class UsePotion extends ItemAction{
-  var possibleItems: Set[String] = Set("Potion")
+import items.Item
+
+class UsePotion(val name: String) extends AbstractItemAction{
+  var possibleItems: Set[Item] = Set()
 }

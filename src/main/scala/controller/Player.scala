@@ -1,14 +1,18 @@
 package cl.uchile.dcc
 package controller
 
-import units.Unidad
+import entities.Entity
 
-class Jugador(nombre: String) {
+class Player(private val name: String) {
   // Conjunto con unidades (No se deben repetir)
-  var unidades: Set[Unidad] = Set[Unidad]()
-  var derrotado: Boolean = false
+  private var entities: Set[Entity] = Set()
+  private var defeated: Boolean = false
   
-  def getUnidades(): Unit = {
-    unidades
-  }
+  // Getters
+  def getName: String = name
+  
+  def getEntities: Set[Entity] = entities
+  
+  def isDefeated: Boolean = defeated
+  
 }

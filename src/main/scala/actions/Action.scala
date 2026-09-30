@@ -1,5 +1,7 @@
-package cl.uchile.dcc.actions
+package cl.uchile.dcc
+package actions
 
-trait action {
-
+trait Action {
+  val name: String
+  // Surely there'll be some methods here later
 }

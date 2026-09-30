@@ -1,5 +1,6 @@
-package cl.uchile.dcc.actions
+package cl.uchile.dcc
+package actions
 
-class thunder {
+class Thunder(val name: String) extends Action {
 
 }

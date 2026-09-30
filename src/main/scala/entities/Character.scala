@@ -1,28 +1,21 @@
 package cl.uchile.dcc
-package units
+package entities
 
-import classes.Clase
-import utilizables.Utilizable
+import classes.{AEntityClass, EntityClass}
+import items.Item
 
-class Character(nombre: String, clase: Clase) extends Entity(nombre, clase){
+import cl.uchile.dcc.items.weapons.Weapon
+
+class Character(val name: String, val eclass: EntityClass) extends AEntity {
   // Todos los personajes comparten tener un slot de arma y un inventario con 
   // objetos de tipo "Utilizable"
-  var arma: Utilizable = clase.getArma
-  var inventario: Set[Utilizable] = Set[Utilizable]()
+  var weapon: Weapon = eclass.getWeapon
+  var inventory: Set[Item] = Set()
 
-  override def getNombre: String = {
-    nombre
-  }
-
-  override def getHp: Int = {
-    clase.getHp
-  }
-
-  override def getDefensa: Int = {
-    clase.getDefensa
-  }
-
-  override def getPeso: Double = {
-    clase.getDefensa
-  }
+  var hp: Int = eclass.getHp
+  var defense: Int = eclass.getDefense
+  var weight: Double = eclass.getWeight
+  
+  var actionBarMax: Double = weight + (0.5 * weapon.getWeight)
+  var actionBar: Double = 0
 }

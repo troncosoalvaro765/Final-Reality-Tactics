@@ -1,5 +1,6 @@
-package cl.uchile.dcc.actions
+package cl.uchile.dcc
+package actions
 
-class heal {
+class Heal(val name: String) extends Action {
 
 }

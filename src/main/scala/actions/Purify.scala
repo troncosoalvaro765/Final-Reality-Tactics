@@ -1,5 +1,6 @@
-package cl.uchile.dcc.actions
+package cl.uchile.dcc
+package actions
 
-class purify {
+class Purify(val name: String) extends Action {
 
 }

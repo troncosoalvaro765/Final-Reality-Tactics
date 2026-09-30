@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package inicializations
 
-import classes.{Archer, Knight, EntClass, Thief, WhiteWizard, DarkWizard}
+import classes.{Archer, Knight, EntityClass, Thief, WhiteMage, BlackMage}
 import entities.Character
 
 import cl.uchile.dcc.items.Item
@@ -20,8 +20,8 @@ class CharacterTest extends FunSuite {
     caballero = new Character("Caballero", new Knight)
     arquero  = new Character("Arquero", new Archer)
     ladron = new Character("Ladron", new Thief)
-    magoBlanco = new Character("MagoBlanco", new WhiteWizard)
-    magoNegro = new Character("MagoNegro", new DarkWizard)
+    magoBlanco = new Character("MagoBlanco", new WhiteMage)
+    magoNegro = new Character("MagoNegro", new BlackMage)
   }
 
   test("A Character has a name") {

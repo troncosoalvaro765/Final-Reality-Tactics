@@ -1,18 +1,27 @@
 package cl.uchile.dcc
-package units
+package entities
 
-import classes.Clase
+import classes.EntityClass
 
-trait Entity(nombre: String, clase: Clase) {
-  var hp: Int = clase.getHp
-  var defensa: Int = clase.getDefensa
-  var peso: Double = clase.getPeso
+import cl.uchile.dcc.items.weapons.Weapon
 
-  def getNombre: String
+trait Entity {
+  val name: String
+  var hp: Int
+  var defense: Int
+  var weight: Double
+  var weapon: Weapon
+  var actionBar: Double
 
+  def getName: String
   def getHp: Int
-
-  def getDefensa: Int
-
-  def getPeso: Double
+  def getDefense: Int
+  def getWeight: Double
+  def getWeapon: Weapon
+  
+  def getActionBar: Double
+  def getActionBarMax: Double
+  
+  def raiseActionBar(k: Double): Unit
+  def resetActionBar: Unit
 }

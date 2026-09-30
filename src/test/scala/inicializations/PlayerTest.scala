@@ -15,10 +15,10 @@ class PlayerTest extends FunSuite{
   }
   
   test("A Player has a set of Units") {
-    assert(J1.entities.isInstanceOf[Set[Entity]])
+    assert(J1.getEntities.isInstanceOf[Set[Entity]])
   }
   
   test("A Player is not defeated as it gets iniciated") {
-    assert(!J1.defeated)
+    assert(!J1.isDefeated)
   }
 }
