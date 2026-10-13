@@ -1,8 +1,9 @@
 package cl.uchile.dcc
-package classes
+package classes.magicClasses
 
-import cl.uchile.dcc.items.Item
-import cl.uchile.dcc.items.weapons.{Wand, Weapon}
+import classes.magicClasses.MagicalClass
+import items.Item
+import items.weapons.{Wand, Weapon}
 
 class BlackMage extends MagicalClass {
   // Valores Iniciales de la clase (A implementar luego, por ahora todos son 1 pero podrían variar)

@@ -1,8 +1,9 @@
 package cl.uchile.dcc
-package classes
+package classes.magicClasses
 
-import cl.uchile.dcc.items.Item
-import cl.uchile.dcc.items.weapons.{Staff, Weapon}
+import classes.magicClasses.MagicalClass
+import items.Item
+import items.weapons.{Staff, Weapon}
 
 class WhiteMage extends MagicalClass {
   // Starting values of the class
