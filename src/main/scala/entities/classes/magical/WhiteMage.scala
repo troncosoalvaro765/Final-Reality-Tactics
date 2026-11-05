@@ -1,7 +1,6 @@
 package cl.uchile.dcc
-package classes.magicClasses
+package entities.classes.magicalClasses
 
-import classes.magicClasses.MagicalClass
 import items.Item
 import items.weapons.{Staff, Weapon}
 

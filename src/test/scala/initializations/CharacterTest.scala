@@ -1,8 +1,9 @@
 package cl.uchile.dcc
-package inicializations
+package initializations
 
-import classes.{Archer, Knight, EntityClass, Thief, WhiteMage, BlackMage}
+import classes.{Archer, Knight, EntityClass, Thief}
 import entities.Character
+import cl.uchile.dcc.classes.magicalClasses.{BlackMage, WhiteMage}
 
 import cl.uchile.dcc.items.Item
 import cl.uchile.dcc.items.weapons.Wand

@@ -3,7 +3,9 @@ package map
 
 import entities.Entity
 
-class Tile(val x: Int, val y: Int) { // The tile is initialized with coordinates 
+import cl.uchile.dcc.controller.actionSystem.ATarget
+
+class Tile(val x: Int, val y: Int) extends ATarget { // The tile is initialized with coordinates 
   // The coordinates correspond to the tile's bottom-left corner (Assuming they are a square)
   
   // For now tiles save their adjacent tiles, but maybe ill just get them from map

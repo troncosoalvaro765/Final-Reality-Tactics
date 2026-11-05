@@ -3,9 +3,10 @@ package entities
 
 import classes.EntityClass
 
+import cl.uchile.dcc.controller.actionSystem.{ASource, Source, ATarget, Target}
 import cl.uchile.dcc.items.weapons.Weapon
 
-trait Entity {
+trait Entity extends ATarget, ASource {
   val name: String
   var hp: Int
   var defense: Int

@@ -1,6 +1,5 @@
 package cl.uchile.dcc
-package classes
-
+package entities.classes
 
 import cl.uchile.dcc.items.Item
 import cl.uchile.dcc.items.weapons.{Sword, Weapon}

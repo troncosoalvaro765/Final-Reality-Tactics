@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package inicializations
+package initializations
 
 import map.{Map, Tile}
 

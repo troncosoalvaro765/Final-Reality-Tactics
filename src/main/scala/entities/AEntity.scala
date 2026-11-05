@@ -3,8 +3,10 @@ package entities
 
 import items.weapons.Weapon
 
+import cl.uchile.dcc.actions.{Action, Attack, Move}
+import cl.uchile.dcc.actions.itemActions.{EquipWeapon, UsePotion}
+
 abstract class AEntity extends Entity {
-  
   // Getters
   override def getName: String = name
   override def getHp: Int = hp
@@ -22,4 +24,10 @@ abstract class AEntity extends Entity {
   override def resetActionBar: Unit ={
     actionBar = 0
   }
+  
+  // Receiving an attack 
+  override def doRecievedAction(action: Attack): Unit = ??? 
+  // This method only accepts Attack class actions
+  // this entity should lose hp accordingly
+  
 }

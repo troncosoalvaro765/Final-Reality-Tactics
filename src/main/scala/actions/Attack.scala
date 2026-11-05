@@ -1,9 +1,9 @@
 package cl.uchile.dcc
-package actions.itemActions
+package actions
 
-import actions.itemActions.ItemAction
+import actions.itemActions.{AbstractItemAction, ItemAction}
 import items.Item
 
-class Attack(val name: String) extends AbstractItemAction {
-  var possibleItems: Set[Item] = Set()
+class Attack(val name: String) extends Action {
+  
 }

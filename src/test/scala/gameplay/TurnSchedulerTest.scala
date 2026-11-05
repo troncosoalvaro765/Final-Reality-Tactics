@@ -4,7 +4,8 @@ package gameplay
 import entities.{Character, Enemy, Entity}
 import controller.TurnScheduler
 
-import classes.{Archer, BlackMage, Knight, WhiteMage}
+import classes.{Archer, Knight}
+import cl.uchile.dcc.classes.magicalClasses.{BlackMage, WhiteMage}
 import munit.FunSuite
 
 import scala.collection.mutable.ArrayBuffer
