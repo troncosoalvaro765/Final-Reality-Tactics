@@ -1,21 +1,24 @@
 package cl.uchile.dcc
-package entities
 
-import classes.EntityClass
+import actions.spells.Spell
+import actions.standardActions.{Attack, Move}
+import controller.actionSystem.{Source, Target}
 import items.Item
 
+import cl.uchile.dcc.actions.Action
+import cl.uchile.dcc.controller.actionSystem.Target
+import cl.uchile.dcc.entities.AEntity
 import cl.uchile.dcc.items.weapons.Weapon
+import cl.uchile.dcc.map.Tile
 
-class Enemy(val name: String, val eclass: EntityClass) extends AEntity {
-  // Asumo que los enemigos también tienen clases
-  // Aquí irán métodos supongo, por ahora no tiene nada más
-
-  var weapon: Weapon = eclass.getWeapon
-
-  var hp: Int = eclass.getHp
-  var defense: Int = eclass.getDefense
-  var weight: Double = eclass.getWeight
+class Enemy(override val name: String, currentTile: Tile) extends AEntity(name, currentTile)
+  with Source with Target {
+  
+  var hp: Int = ???
+  var defense: Double = ???
+  var weight: Double = ???
 
   var actionBarMax: Double = weight
   var actionBar: Double = 0
+  
 }
