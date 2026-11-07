@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package items.weapons.nonMagical
+package items.weapons.basic
 
 import entities.Entity
 import items.weapons.AWeapon

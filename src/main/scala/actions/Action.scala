@@ -1,7 +1,9 @@
 package cl.uchile.dcc
 package actions
 
+import actions.actionSystem.{Source, Target}
+
 trait Action {
   val name: String
-  // Surely there'll be some methods here later
+  def execute(source: Source, target: Target): Unit
 }

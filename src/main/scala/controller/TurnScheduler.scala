@@ -1,7 +1,8 @@
 package cl.uchile.dcc
 package controller
 
-import cl.uchile.dcc.entities.{Enemy, Entity, Character}
+import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.entities.{Enemy, Entity}
 
 import scala.collection.mutable.ArrayBuffer
 

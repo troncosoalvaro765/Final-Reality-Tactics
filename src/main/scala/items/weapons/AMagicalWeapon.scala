@@ -1,5 +1,6 @@
-package cl.uchile.dcc.items.weapons
+package cl.uchile.dcc
+package items.weapons
 
-class AMagicalWeapon {
-
+abstract class AMagicalWeapon extends AWeapon {
+  val magicDamage: Int
 }

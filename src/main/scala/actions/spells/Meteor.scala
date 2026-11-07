@@ -3,6 +3,11 @@ package actions.spells
 
 import actions.Action
 
-class Meteor(val name: String) extends Action {
+import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.map.Tile
 
+class Meteor(name: String, manaCost: Double) extends Spell(name, manaCost) {
+
+  override def castOn(entity: Entity): Unit = ???
+  override def castOn(tile: Tile): Unit = ???
 }

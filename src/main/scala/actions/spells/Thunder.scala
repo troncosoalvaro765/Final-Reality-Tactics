@@ -3,6 +3,11 @@ package actions.spells
 
 import actions.Action
 
-class Thunder(val name: String) extends Action {
+import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.map.Tile
 
+class Thunder(name: String, manaCost: Double) extends Spell(name, manaCost) {
+  
+  override def castOn(entity: Entity): Unit = ???
+  override def castOn(tile: Tile): Unit = ???
 }

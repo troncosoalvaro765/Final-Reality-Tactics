@@ -4,8 +4,13 @@ package actions.itemActions
 import actions.Action
 import items.Item
 
+import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.entities.characters.Character
+
 trait ItemAction extends Action{
-  var possibleItems: Set[Item] // Set with the names of the possible classes
+  // Set with the names of the possible classes
+  var possibleItems: Set[Item] 
   
+  // Getter for the possible actions
   def getPossibleItems: Set[Item]
 }

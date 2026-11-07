@@ -1,6 +1,7 @@
 package cl.uchile.dcc
-package actions.actionSystem
+package actions.actionSystem.Targets
 
+import actions.actionSystem.Target
 import actions.standardActions.Attack
 
 trait AttackTarget extends Target{

@@ -8,9 +8,7 @@ import scala.collection.mutable
 class Map {
   private var tileList: Set[Tile] = Set()
 
-  // The following methods are a getter and a setters, and I don't really know how to implement
-  // them properly yet, but the structure is there I guess
-  
+  // The following methods are a getter and a setters
   def getTiles: Set[Tile] = tileList
   
   def addTile(tile: Tile): Unit = {
