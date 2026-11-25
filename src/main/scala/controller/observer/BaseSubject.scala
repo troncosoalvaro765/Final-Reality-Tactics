@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package controller
+package controller.observer
 
 import scala.collection.mutable
 

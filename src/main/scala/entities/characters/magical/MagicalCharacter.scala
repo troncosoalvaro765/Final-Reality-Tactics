@@ -24,6 +24,4 @@ abstract class MagicalCharacter(override val name: String, currentTile: Tile, va
   def setMana(amount: Double): Unit =
     mana += amount
   
-  // Magical characters are able to cast spells
-  def doAction(action: Spell, target: Target): Unit = ???
 }

@@ -9,6 +9,6 @@ import cl.uchile.dcc.entities.Entity
 
 class Move(val name: String, val entity: Entity, val targetTile: Tile) extends Action {
 
-  def execute(source: Source, target: Target): Unit =
+  override def execute(source: Source, target: Target): Unit =
     source.performMove(this, target)
 }

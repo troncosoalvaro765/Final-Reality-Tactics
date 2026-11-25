@@ -5,5 +5,5 @@ import actions.actionSystem.{Source, Target}
 
 trait Action {
   val name: String
-  def execute(source: Source, target: Target): Unit
+  def execute(source: Source, target: Target): Unit = ()
 }

@@ -3,11 +3,17 @@ package actions.spells
 
 import actions.Action
 
+import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.entities.characters.magical.WhiteMage
 import cl.uchile.dcc.map.Tile
 
 class Heal(name: String, manaCost: Double) extends Spell(name, manaCost) {
 
   override def castOn(entity: Entity): Unit = ???
   override def castOn(tile: Tile): Unit = ???
+  
+  // Can only be executed by a WhiteMage
+  def execute(source: WhiteMage, target: Target): Unit =
+    source.performHeal(this, target)
 }

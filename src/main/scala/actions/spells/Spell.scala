@@ -11,5 +11,4 @@ trait Spell(val name: String, val manaCost: Double) extends Action{
   def castOn(entity: Entity): Unit = ()
   def castOn(tile: Tile): Unit = ()
 
-  def validateTarget(target: Entity): Unit
 }

@@ -10,8 +10,7 @@ class TurnScheduler(private var characterList: ArrayBuffer[Character],
                     private var enemyList: ArrayBuffer[Enemy]) {
 
   private var entityList: ArrayBuffer[Entity] = characterList ++ enemyList
-
-  // Conversion to Map suggested by Claude
+  
   // The double represents the action bar surplus
   // If the double is > 0 the entity is turn-ready
   private var entityMap: Map[Entity, Double] = {
