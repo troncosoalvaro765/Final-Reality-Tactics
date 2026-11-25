@@ -1,6 +1,11 @@
 package cl.uchile.dcc
 package items.potions
 
-class Mana(val name: String) extends APotion {
+
+import cl.uchile.dcc.entities.characters.magical.MagicalCharacter
+
+class Mana(name: String) extends APotion(name) {
   // Restores 30% of max mana
+  def useOn(target: MagicalCharacter): Unit =
+    target.setMana((target.getMaxMana * 0.3).toInt)
 }

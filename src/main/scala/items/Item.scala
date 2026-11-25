@@ -1,9 +1,10 @@
 package cl.uchile.dcc
 package items
 
-import cl.uchile.dcc.controller.actionSystem.ATarget
+import cl.uchile.dcc.actions.actionSystem.{Source, Target}
+import cl.uchile.dcc.actions.itemActions.UsePotion
 
-trait Item extends ATarget {
+trait Item {
   val name: String
-  def getName: String = name
+  def getName: String
 }

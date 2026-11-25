@@ -1,5 +1,9 @@
-package cl.uchile.dcc.actions.actionSystem.Targets
+package cl.uchile.dcc
+package actions.actionSystem.Targets
 
-class MoveTarget {
+import actions.standardActions.Move
 
+trait MoveTarget {
+  
+  def receiveMove(m: Move): Unit
 }

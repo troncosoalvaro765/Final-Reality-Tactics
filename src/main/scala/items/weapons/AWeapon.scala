@@ -2,15 +2,17 @@ package cl.uchile.dcc
 package items.weapons
 
 import items.Item
-import entities.{Character, Entity}
+import entities.Entity
 
-import classes.Knight
+import cl.uchile.dcc.actions.Action
+import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.entities.characters.nonMagical.Knight
 
 abstract class AWeapon extends Weapon {
 
   var owner: Option[Entity] = None
   
-  override def getOwner: Entity = owner.getOrElse(new Character("None", new Knight)) // This is temporary
+  override def getOwner: Entity = ??? // This is temporary
   override def getName: String = name
   override def getAtk: Int = damage
   override def getWeight: Double = weight
@@ -18,4 +20,5 @@ abstract class AWeapon extends Weapon {
   override def setOwner(assignedOwner: Entity): Unit = {
     owner = Some(assignedOwner)
   }
+  
 }

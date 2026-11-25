@@ -1,11 +1,11 @@
 package cl.uchile.dcc
 package gameplay
 
-import classes.{Archer, Knight}
 import controller.TurnScheduler
-import entities.{Character, Enemy}
-
-import cl.uchile.dcc.classes.magicalClasses.{BlackMage, WhiteMage}
+import entities.Enemy
+import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.entities.characters.magical.{BlackMage, WhiteMage}
+import cl.uchile.dcc.entities.characters.nonMagical.{Archer, Knight}
 import cl.uchile.dcc.items.potions.Healing
 import cl.uchile.dcc.map.Tile
 import munit.FunSuite

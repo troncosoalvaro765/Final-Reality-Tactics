@@ -1,6 +1,10 @@
 package cl.uchile.dcc
 package items.potions
 
-class Strength(val name: String) extends APotion {
+import cl.uchile.dcc.entities.characters.Character
+
+class Strength(name: String) extends APotion(name) {
   // Increases defense by 15%
+  def useOn(target: Character): Unit =
+    target.setDefense(target.getDefense * 0.15)
 }

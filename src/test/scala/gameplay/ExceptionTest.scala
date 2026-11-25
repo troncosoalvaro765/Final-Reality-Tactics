@@ -11,8 +11,8 @@ class ExceptionTest extends FunSuite with BeforeAndAfterEach {
   override def beforeEach(): Unit = {
     tileA = new Tile()
     tileB = new Tile()
-    knight = new Knight("Arthur", 100)
-    mage = new Mage("Merlin", 100, 50)
+    knight = new Knight("Hector", 100)
+    mage = new Mage("Gandalf", 100, 50)
     enemy = new Enemy("Goblin", 50)
     knight.currentTile = tileA
   }

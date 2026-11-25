@@ -1,12 +1,12 @@
 package cl.uchile.dcc
 package initializations
 
-import classes.{Archer, Knight, EntityClass, Thief}
-import entities.Character
-import cl.uchile.dcc.classes.magicalClasses.{BlackMage, WhiteMage}
+import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.entities.characters.magical.{BlackMage, WhiteMage}
+import cl.uchile.dcc.entities.characters.nonMagical.{Archer, Knight, Thief}
 
 import cl.uchile.dcc.items.Item
-import cl.uchile.dcc.items.weapons.Wand
+import cl.uchile.dcc.items.weapons.magical.Wand
 import munit.FunSuite
 
 class CharacterTest extends FunSuite {

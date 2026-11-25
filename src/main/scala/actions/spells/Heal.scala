@@ -3,6 +3,11 @@ package actions.spells
 
 import actions.Action
 
-class Heal(val name: String) extends Action {
+import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.map.Tile
 
+class Heal(name: String, manaCost: Double) extends Spell(name, manaCost) {
+
+  override def castOn(entity: Entity): Unit = ???
+  override def castOn(tile: Tile): Unit = ???
 }

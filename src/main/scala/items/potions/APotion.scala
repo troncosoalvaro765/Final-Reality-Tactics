@@ -3,6 +3,10 @@ package items.potions
 
 import items.Item
 
-abstract class APotion extends Item {
-  override def getName: String = name
+import cl.uchile.dcc.actions.Action
+
+abstract class APotion(val name: String) extends Item {
+  
+  def getName: String = name
+
 }

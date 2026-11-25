@@ -1,35 +1,35 @@
 package cl.uchile.dcc
+package exceptions
 
+import entities.Entity
+import entities.characters.Character
+import entities.characters.magical.MagicalCharacter
+import items.weapons.Weapon
 import map.Tile
 
-import cl.uchile.dcc.entities.Entity
-import cl.uchile.dcc.entities.classes.magical.MagicalCharacter
-import cl.uchile.dcc.items.weapons.Weapon
+abstract class GameplayExceptions(message: String) extends Exception(message)
 
-abstract class GameplayExceptions(message: String) extends Exception(message) {
+case class InvalidMoveException(from: Tile, to: Tile)
+  extends GameplayExceptions(s"Invalid move: the target tile is not adjacent")
 
-  case class InvalidMoveException(from: Tile, to: Tile)
-    extends GameplayExceptions(s"Movimiento inválido: el tile destino no es adyacente al actual")
+case class NoHealthException(entity: Entity)
+  extends GameplayExceptions(s"${entity.name} is knocked out and can´t act!")
 
-  case class NoHealthException(entity: Entity)
-    extends GameplayExceptions(s"${entity.name} no tiene puntos de vida suficientes para actuar")
+case class InsufficientManaException(required: Double, available: Double)
+  extends GameplayExceptions(s"Insufficient mana: $required required")
 
-  case class InsufficientManaException(required: Int, available: Int)
-    extends GameplayExceptions(s"Mana insuficiente: requiere $required, disponible $available")
+case class DefeatedEntityException(entity: Entity)
+  extends GameplayExceptions(s"${entity.name} is knocked out and can´t act!")
 
-  case class DefeatedEntityException(entity: Entity)
-    extends GameplayExceptions(s"${entity.name} está derrotado y no puede recibir acciones")
+case class InvalidSpellTargetException(spell: String, expected: String)
+  extends GameplayExceptions(s"$spell can only be aimed at an entity or a tile!")
 
-  case class InvalidSpellTargetException(spell: String, expected: String)
-    extends GameplayExceptions(s"$spell solo puede ser recibido por $expected")
+case class NoWeaponException(character: Character)
+  extends GameplayExceptions(s"${character.name} doesn't have a weapon!")
 
-  case class NoWeaponException(character: Character)
-    extends GameplayExceptions(s"${character.name} no tiene un arma equipada para atacar")
+case class NoMagicalWeaponException(character: MagicalCharacter)
+  extends GameplayExceptions(s"${character.name} needs a MagicalWeapon in order to cast spells")
 
-  case class NoMagicalWeaponException(character: MagicalCharacter)
-    extends GameplayExceptions(s"${character.name} necesita una MagicalWeapon para lanzar hechizos")
+case class InvalidWeaponException(character: Character, weapon: Weapon)
+  extends GameplayExceptions(s"${character.name} can't equip ${weapon.name}")
 
-  case class InvalidWeaponException(character: Character, weapon: Weapon)
-    extends GameplayExceptions(s"${character.name} no puede equipar ${weapon.name}")
-  
-}
