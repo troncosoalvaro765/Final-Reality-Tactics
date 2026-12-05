@@ -70,11 +70,8 @@ class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
    * at least one unit is ready.
    *
    * @param k the amount added to every bar on each step, must be positive.
-   * @throws IllegalArgumentException if there is no living unit.
    */
   def nextEntity(k: Double): Entity = {
-    require(k > 0, "k must be positive")
-    require(entities.exists(_.getHp > 0), "There are no living units to schedule")
     while (getReadyEntities.isEmpty) raiseActionBarsBy(k)
     getReadyEntities.head
   }

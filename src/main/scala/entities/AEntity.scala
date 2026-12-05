@@ -14,9 +14,12 @@ import cl.uchile.dcc.map.Tile
 import scala.collection.mutable
 import scala.collection.mutable.Set
 
-abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int = 1) extends Entity {
+abstract class AEntity (val name: String,
+                        var currentTile: Tile,
+                        val maxHp: Int = 1) extends Entity {
+  
   var hp: Int = maxHp
-
+  
   def isDefeated: Boolean =
     hp <= 0
 
@@ -73,14 +76,17 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
   // This method only accepts Attack class actions
   override def receiveAttack(attack: Attack, damage: Int): Unit =
     setHp(math.max(0.0, damage - defense).toInt)
+    if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
 
   override def receiveMeteor(meteor: Meteor): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
     this.setHp(math.max(0.0,-meteor.getCasterBonus).toInt)
+    if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
 
   override def receiveThunder(thunder: Thunder): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
     this.setHp(math.max(0.0,-thunder.getCasterBonus).toInt)
+    if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
   
   
   // EXCEPTIONS
@@ -89,5 +95,5 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
     if (hp <= 0) throw NoHealthException(this)
 
   override def checkCanReceiveAction(): Unit =
-    if (isDefeated) throw DefeatedEntityException(this) 
+    if (isDefeated) throw DefeatedEntityException(this)
 }

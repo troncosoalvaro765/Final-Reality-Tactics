@@ -8,6 +8,14 @@ import factories.potions.*
 import factories.weapons.*
 import map.Tile
 
+import cl.uchile.dcc.actions.Action
+import cl.uchile.dcc.actions.actionSystem.Target
+import cl.uchile.dcc.actions.itemActions.ItemAction
+import cl.uchile.dcc.actions.standardActions.Attack
+import cl.uchile.dcc.controller.observer.{Observer, Subject, DefeatedSignal}
+import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.exceptions.InvalidTargetException
+
 import scala.util.Random
 
 class GameController(turnScheduler: TurnScheduler,
@@ -15,10 +23,16 @@ class GameController(turnScheduler: TurnScheduler,
                      enemyFactory: EnemyFactory,
                      weaponFactory: WeaponFactory,
                      potionFactory: PotionFactory,
-                     random: Random = new Random()) {
+                     random: Random = new Random()) extends Observer{
 
   private val characterPlayer: Player = new Player("Characters")
   private val enemyPlayer: Player = new Player("Enemies")
+  private val players: Seq[Player] = Seq(characterPlayer, enemyPlayer)
+
+  private var currentEntity: Option[Entity] = None
+  private var gameOver: Boolean = false
+
+  players.foreach(_.attach(this))
 
   private val weaponTypes: Seq[WeaponType] = Seq(SwordType, DaggerType, BowType, WandType, StaffType)
   private val potionTypes: Seq[PotionType] = Seq(HealingType, StrengthType, ManaType, MagicalStrengthType)
@@ -26,6 +40,100 @@ class GameController(turnScheduler: TurnScheduler,
   private def between(min: Int, max: Int): Int = min + random.nextInt(max - min + 1)
   private def pick[A](sequence: Seq[A]): A = sequence(random.nextInt(sequence.size))
 
+  // Getters
+
+  /** Both players: first the one controlling the characters, then the one controlling the enemies. */
+  def getPlayers: Seq[Player] = players
+
+  /** The player the entity belongs to */
+  def getOwner(entity: Entity): Option[Player] = players.find(_.owns(entity))
+
+  /** The unit whose turn is currently on, if a turn has started and not ended. */
+  def getCurrentEntity: Option[Entity] = currentEntity
+
+  def isGameOver: Boolean = gameOver
+
+  /** The player that still has living units after the game is over; None while the game is
+   * running or if both sides were defeated at the same time (Can only happen with a Meteor). */
+  def getWinner: Option[Player] =
+    if (gameOver) players.find(!_.isDefeated) else None
+
+
+  // Turn logic
+
+  /** Gives the turn to the next unit.
+   *
+   * Raises all the bars until at least one unit is ready and picks the one with the largest excess.
+   * Calling it again before the turn ends returns the same unit, so a failed action does not
+   * change the turn.
+   *
+   * @throws IllegalStateException if the game is over.
+   */
+  def startTurn(): Entity = {
+    if (gameOver) throw new IllegalStateException("The game is over")
+    currentEntity.getOrElse {
+      val next = turnScheduler.nextEntity(1.0)
+      currentEntity = Some(next)
+      next
+    }
+  }
+
+  /** The current unit performs an action on a target.
+   *
+   * If the action completes, the turn ends: the unit's bar is emptied, defeated units are
+   * removed from combat and the end of the game is checked. If it throws a
+   * [[exceptions.GameplayExceptions]], nothing changes and the unit keeps its turn.
+   *
+   * @throws IllegalStateException             if no turn has started.
+   * @throws exceptions.InvalidTargetException if the action breaks a team rule.
+   */
+  def executeAction(action: Action, target: Target): Unit = {
+    val unit = currentEntity.getOrElse(
+      throw new IllegalStateException("No unit has the turn: call startTurn() first"))
+    checkTargetRules(unit, action, target)
+    unit.execute(action, target) // if this throws, the lines below never run
+    endTurn(unit)
+  }
+
+  /** Rules about who can be the target, which depend on the teams and so live here. */
+  private def checkTargetRules(unit: Entity, action: Action, target: Target): Unit =
+    (action, target) match {
+      // Attacks go against the enemy team
+      case (_: Attack, victim: Entity) if getOwner(victim) == getOwner(unit) =>
+        throw InvalidTargetException(action)
+      // A unit equips and consumes its own items
+      case (_: ItemAction, _) if target ne unit =>
+        throw InvalidTargetException(action)
+      case _ => ()
+    }
+
+  private def endTurn(unit: Entity): Unit = {
+    turnScheduler.resetActionBar(unit)
+    currentEntity = None
+    removeDefeated()
+  }
+
+  /** Takes defeated units out of the scheduler and lets the players check their status. */
+  private def removeDefeated(): Unit =
+    players.foreach { player =>
+      player.getEntities.filter(_.getHp <= 0).foreach(turnScheduler.removeEntity)
+      player.checkDefeat()
+    }
+
+  override def update(subject: Subject, response: Any): Unit = 
+    response match {
+      case DefeatedSignal(_) => gameOver = true
+      case _ => ()
+  }
+
+  // Setup
+
+  /** Adds a unit to its player and to the scheduler */
+  private def register(player: Player, entity: Entity): Unit = {
+    player.addEntity(entity)
+    turnScheduler.addEntity(entity)
+  }
+  
   /** Creates both sides, with random stats,items and positions on the map.
    *
    * @param kinds the class of each character to create.
@@ -38,15 +146,11 @@ class GameController(turnScheduler: TurnScheduler,
 
     val shuffled = random.shuffle(tiles)
     kinds.zip(shuffled).zipWithIndex.foreach { case ((kind, tile), i) =>
-      val character = createCharacter(kind, s"$kind-$i", tile)
-      characterPlayer.addEntity(character)
-      turnScheduler.addEntity(character)
+      register(characterPlayer, createCharacter(kind, s"$kind-$i", tile))
     }
     shuffled.slice(kinds.size, kinds.size + numEnemies).zipWithIndex.foreach { case (tile, i) =>
-      val enemy = enemyFactory.create(
-        s"Enemy-$i", tile, between(80, 150), between(10, 30), between(1, 10), between(10, 40))
-      enemyPlayer.addEntity(enemy)
-      turnScheduler.addEntity(enemy)
+      register(enemyPlayer, enemyFactory.create(
+        s"Enemy-$i", tile, between(80, 150), between(10, 30), between(1, 10), between(10, 40)))
     }
   }
 
@@ -54,19 +158,17 @@ class GameController(turnScheduler: TurnScheduler,
   private def createCharacter(kind: CharacterClass, name: String, tile: Tile): Character = {
     val character = characterFactory.create(kind, name, tile, between(80, 150), between(60, 150))
 
-    // Only weapon types the character can equip (Table 1 lives in character.allowedWeapons)
-    val usableWeapons = weaponTypes.filter(t => character.allowedWeapons.contains(t.weaponClass))
+    val usableWeapons = weaponTypes.filter(t => character.canEquip(t.weaponClass))
     val weapons = Seq.fill(between(1, 3))(createWeapon(pick(usableWeapons)))
 
-    // Magic potions only for magic characters
     val usablePotions = potionTypes.filter(t => !t.isMagical || kind.isMagical)
     val potions = Seq.fill(between(0, 3))(potionFactory.create(pick(usablePotions), "Potion"))
-  
+
     for (w <- weapons)
       character.addItem(w)
     for (p <- potions)
       character.addItem(p)
-    
+
     weapons.head.equipTo(character)
     character
   }

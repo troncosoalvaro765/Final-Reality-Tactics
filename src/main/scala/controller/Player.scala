@@ -3,7 +3,7 @@ package controller
 
 import entities.Entity
 
-import cl.uchile.dcc.controller.observer.BaseSubject
+import cl.uchile.dcc.controller.observer.{BaseSubject, DefeatedSignal}
 import cl.uchile.dcc.entities.characters.Character
 
 import scala.collection.mutable
@@ -16,13 +16,17 @@ import scala.collection.mutable.ArrayBuffer
  */
 
 class Player(private val name: String) extends BaseSubject {
-  // A Set for entities, since there shouldn't be any repeated ones
+  // ArrayBuffer keeps the order in which the units were added
   private val entities: ArrayBuffer[Entity] = ArrayBuffer()
+  private var defeatNotified = false
 
   /** Adds an entity (character or enemy) to this player's side. */
   def addEntity(entity: Entity): Unit =
-    entities += entity
+    if !entities.contains(entity) then
+      entities += entity
 
+  /** True if the entity belongs to this player. */
+  def owns(entity: Entity): Boolean = entities.contains(entity)
 
   /** True if none of this player's entities is alive. */
   def isDefeated: Boolean = !entities.exists(_.getHp > 0)
@@ -32,5 +36,11 @@ class Player(private val name: String) extends BaseSubject {
 
   /** The entities controlled by this player. */
   def getEntities: ArrayBuffer[Entity] = entities
-  
+
+  /** Notifies the observers, once, if this player has just been defeated. */
+  def checkDefeat(): Unit =
+    if (!defeatNotified && isDefeated) {
+      defeatNotified = true
+      notifyObservers(DefeatedSignal(this))
+    }
 }

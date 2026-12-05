@@ -46,8 +46,6 @@ case class InvalidActionException(source: Source)
 
 // I still have to implement tests for this one!!
 // And all of the next ones as well!!
-case class DefeatedSignal(player: Player)
-  extends GameplayExceptions(s"${player.getName} was defeated!")
 
 case class ItemNotInInventoryException(character: Character, item: Item)
   extends GameplayExceptions(s"${character.name} doesn't have ${item.name} in the inventory")

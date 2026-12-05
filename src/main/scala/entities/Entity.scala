@@ -16,7 +16,7 @@ trait Entity extends Source with AttackTarget with SpellTarget {
   var defense: Double
   var weight: Double
   
-  var actionBar: Double   // Action bar must be handled by the scheduler!!
+  var actionBar: Double
   var currentTile: Tile
 
   // Getters
@@ -28,6 +28,9 @@ trait Entity extends Source with AttackTarget with SpellTarget {
   
   def getActionBar: Double
   def getActionBarMax: Double
+
+  /** True if the unit has no health points left. */
+  def isDefeated: Boolean
 
   // Setters
   def raiseActionBar(k: Double): Unit
