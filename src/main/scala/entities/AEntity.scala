@@ -39,8 +39,9 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
     hp += amount
   def setDefense(amount: Double): Unit =
     defense += amount
-  def setCurrentTile(tile: Tile): Unit =
-    currentTile = tile
+
+  // every entity is registered on its starting tile
+  currentTile.addEntity(this)
 
 
   // ACTIONS
@@ -52,10 +53,21 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
   def getPossibleActions: Set[Class[_ <: Action]] = possibleActions
 
   def getAction(action: Class[_ <: Action]): Option[Class[? <: Action]] = possibleActions.find(_ == action)
-  
-  // this method is only used if the action is a move
-  override def performMove(m: Move, t: Target): Unit =
-    ???
+
+  /** Moves to an adjacent tile, updating both tiles.
+   *
+   * Everything is validated before anything changes, so a failed move leaves the state intact.
+   *
+   * @throws NoHealthException if the unit is knocked out.
+   * @throws InvalidMoveException if the target is not adjacent to the current tile.
+   */
+  def moveTo(target: Tile): Unit = {
+    checkCanAct()
+    if (!currentTile.isAdjacentTo(target)) throw InvalidMoveException(currentTile, target)
+    currentTile.removeEntity(this)
+    target.addEntity(this)
+    currentTile = target
+  }
   
   // All entities can receive an attack or a spell
   // This method only accepts Attack class actions
@@ -77,13 +89,5 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
     if (hp <= 0) throw NoHealthException(this)
 
   override def checkCanReceiveAction(): Unit =
-    if (isDefeated) throw DefeatedEntityException(this)
-
-  def moveTo(target: Tile): Unit = {
-    checkCanAct()
-    val opt: Option[Tile] = Some(target)
-    if (!currentTile.adjacentTiles.exists(opt.contains))
-      throw InvalidMoveException(currentTile, target)
-    currentTile = target
-  }
+    if (isDefeated) throw DefeatedEntityException(this) 
 }

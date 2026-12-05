@@ -35,11 +35,12 @@ trait Entity extends Source with AttackTarget with SpellTarget {
 
   def setHp(amount: Int): Unit
   def setDefense(amount: Double): Unit
-  def setCurrentTile(tile: Tile): Unit
   
   // Perform
   def performAttack(a: Attack, t: Target): Unit
-  def performMove(m: Move, t: Target): Unit
+
+  /** Moves the unit to an adjacent tile. */
+  def moveTo(target: Tile): Unit
 
   // All Entities can receive an attack or a spell (Meteor and Thunder)
   def receiveAttack(attack: Attack, damage: Int): Unit

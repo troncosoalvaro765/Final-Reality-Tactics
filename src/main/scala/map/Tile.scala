@@ -11,6 +11,13 @@ import cl.uchile.dcc.actions.standardActions.Move
 
 import scala.collection.mutable
 
+/** A square of the map where units can stand.
+ *
+ * A tile knows its coordinates, its adjacent tiles and the units standing on it.
+ *
+ * @param x the horizontal coordinate.
+ * @param y the vertical coordinate.
+ */
 class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initialized with coordinates 
   // The coordinates correspond to the tile's bottom-left corner (Assuming they are a square)
   
@@ -22,28 +29,48 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
   var adjacentTiles: mutable.Set[Option[Tile]] = mutable.Set(top, left, bottom, right)
   // The tile has a list of entities standing on it
   private val entList: mutable.Set[Entity] = mutable.Set()
-  
-  // Getter for the tile coordinates
-  def getCoords: Tuple = (x,y)
 
+  /** The coordinates of the tile. */
+  def getCoords: (Int, Int) = (x,y)
+  
+  /** Getters for every adjacent tile */
   def getTopTile: Option[Tile] = top
   def getLeftTile: Option[Tile] = left
   def getBottomTile: Option[Tile] = bottom
   def getRightTile: Option[Tile] = right
-  
+
+  /** The units currently standing on this tile */
   def getEntities: mutable.Set[Entity] = entList
-  
-  def updateTile(): Unit = {
-    // This method must check if new entities have moved to the tile
-    // and if adjacent tiles have changed
-    // It seems a bit difficult, so I'll leave it unfinished for now
+
+  /** Links this tile with another one, in both directions. Only the map builds the grid. */
+  def connect(other: Tile): Unit = {
+    adjacentTiles += Some(other)
+    other.adjacentTiles += Some(this)
   }
 
-  def receiveMove(action: Move): Unit =
-    // assert that this.adjacentTiles.exists(_.contains(action.targetTile)) 
-    // Add the entity to the entity list
-    entList += action.entity
+  /** Registers a unit as standing here. Only entities call this, when they are placed or moved. */
+  def addEntity(entity: Entity): Unit =
+    entList += entity
 
+  /** Unregisters a unit from this tile. Only entities call this, when they move away. */
+  def removeEntity(entity: Entity): Unit =
+    entList -= entity
+
+  /** True if a unit standing here could move to the other tile. */
+  def isAdjacentTo(other: Tile): Boolean = adjacentTiles.contains(Some(other))
+
+  /** Moves the unit of the action onto this tile.
+   *
+   * @throws exceptions.InvalidMoveException if this tile is not adjacent to the unit's tile.
+   * @throws exceptions.NoHealthException if the unit is knocked out.
+   */
+  def receiveMove(action: Move): Unit =
+    action.entity.moveTo(this)
+
+  /** Receives a meteor that hits every entity standing on this tile
+   *
+   * @param meteor spell cast onto this tile
+   */
   def receiveMeteor(meteor: Meteor): Unit = {
     // Every entity standing on the tile receives the attack
     for (entity <- entList)

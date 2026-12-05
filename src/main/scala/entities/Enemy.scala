@@ -12,7 +12,7 @@ import map.Tile
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 
 class Enemy(override val name: String, 
-            var tile: Tile,
+            tile: Tile,
             override val maxHp: Int,
             var damage: Int, 
             var defense: Double,
