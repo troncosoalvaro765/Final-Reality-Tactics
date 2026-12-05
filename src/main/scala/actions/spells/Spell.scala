@@ -4,11 +4,12 @@ package actions.spells
 import actions.Action
 
 import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.entities.characters.magical.MagicalCharacter
+import cl.uchile.dcc.items.weapons.Weapon
 import cl.uchile.dcc.map.Tile
 
-trait Spell(val name: String, val manaCost: Double) extends Action{
-
-  def castOn(entity: Entity): Unit = ()
-  def castOn(tile: Tile): Unit = ()
-
+trait Spell extends Action {
+  val manaCost: Double
+  
+  def getCasterBonus: Double
 }

@@ -6,14 +6,14 @@ import actions.Action
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.entities.Entity
 import cl.uchile.dcc.entities.characters.magical.BlackMage
+import cl.uchile.dcc.items.weapons.MagicalWeapon
 import cl.uchile.dcc.map.Tile
 
-class Thunder(name: String, manaCost: Double) extends Spell(name, manaCost) {
-  
-  override def castOn(entity: Entity): Unit = ???
-  override def castOn(tile: Tile): Unit = ???
+class Thunder(name: String, caster: BlackMage) extends ASpell(name, caster) {
 
-  // Can only be executed by a BlackMage
-  def execute(source: BlackMage, target: Target): Unit =
-    source.performMeteor(this, target)
+  val manaCost: Double = 20
+
+  def validateTarget(target: Tile): Unit = ???
+  // If target != Tile
+  // throw InvalidSpellTargetException(this, target)
 }

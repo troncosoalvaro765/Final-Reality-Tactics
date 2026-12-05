@@ -12,8 +12,11 @@ import cl.uchile.dcc.actions.spells.Spell
 import cl.uchile.dcc.entities.characters.Character
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
-abstract class MagicalCharacter(override val name: String, currentTile: Tile, var maxMana: Double = 1, override val maxHp: Int = 1) 
-  extends Character(name, currentTile) {
+abstract class MagicalCharacter(override val name: String,
+                                currentTile: Tile,
+                                maxMana: Double = 50,
+                                override val maxHp: Int = 1) extends Character(name, currentTile, maxHp) {
+
   var mana: Double = maxMana / 2
 
   allowedWeapons += classOf[Wand]

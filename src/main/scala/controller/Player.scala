@@ -9,26 +9,28 @@ import cl.uchile.dcc.entities.characters.Character
 import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
 
+
+/** A side of the game: it controls a group of entities (characters or enemies).
+ *
+ * @param name the name of the player.
+ */
+
 class Player(private val name: String) extends BaseSubject {
   // A Set for entities, since there shouldn't be any repeated ones
-  private var entities: ArrayBuffer[Character] = ArrayBuffer()
-  
-  // Setters
-  def addCharacter(char: Character): Unit =
-    entities += char  
-  
-  def isDefeated: Boolean =
-    for (character <- entities) {
-      // If the player has a single entity alive then it's not defeated
-      if character.getHp > 0 then { 
-        return false
-      }
-    }
-    true    
-  
-  // Getters
+  private val entities: ArrayBuffer[Entity] = ArrayBuffer()
+
+  /** Adds an entity (character or enemy) to this player's side. */
+  def addEntity(entity: Entity): Unit =
+    entities += entity
+
+
+  /** True if none of this player's entities is alive. */
+  def isDefeated: Boolean = !entities.exists(_.getHp > 0)
+
+  /** The name of the player. */
   def getName: String = name
-  
-  def getEntities: ArrayBuffer[Character] = entities
+
+  /** The entities controlled by this player. */
+  def getEntities: ArrayBuffer[Entity] = entities
   
 }

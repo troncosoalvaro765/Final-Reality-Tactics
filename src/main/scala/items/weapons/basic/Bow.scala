@@ -2,9 +2,10 @@ package cl.uchile.dcc
 package items.weapons.basic
 
 import entities.Entity
+import cl.uchile.dcc.entities.characters.Character
 import items.weapons.AWeapon
 
-class Bow(val name: String) extends AWeapon {
-  val damage: Int = 1
-  val weight: Double = 1.0
+class Bow(val name: String, val damage: Int, val weight: Double) extends AWeapon {
+
+  def equipTo(character: Character): Unit = character.equipBow(this)
 }

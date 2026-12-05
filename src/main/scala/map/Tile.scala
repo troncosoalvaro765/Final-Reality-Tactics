@@ -6,7 +6,7 @@ import entities.Entity
 import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.actions.actionSystem.Targets.MoveTarget
-import cl.uchile.dcc.actions.spells.Spell
+import cl.uchile.dcc.actions.spells.{Meteor, Spell}
 import cl.uchile.dcc.actions.standardActions.Move
 
 import scala.collection.mutable
@@ -44,6 +44,9 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
     // Add the entity to the entity list
     entList += action.entity
 
-  def receiveSpell(spell: Spell): Unit =
-    ???
+  def receiveMeteor(meteor: Meteor): Unit = {
+    // Every entity standing on the tile receives the attack
+    for (entity <- entList)
+      entity.receiveMeteor(meteor)
+  }
 }

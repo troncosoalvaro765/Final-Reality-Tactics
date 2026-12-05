@@ -5,15 +5,18 @@ import actions.Action
 
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.entities.Entity
-import cl.uchile.dcc.entities.characters.magical.WhiteMage
+import cl.uchile.dcc.entities.characters.magical.{MagicalCharacter, WhiteMage}
+import cl.uchile.dcc.items.weapons.{MagicalWeapon, Weapon}
 import cl.uchile.dcc.map.Tile
 
-class Heal(name: String, manaCost: Double) extends Spell(name, manaCost) {
-
-  override def castOn(entity: Entity): Unit = ???
-  override def castOn(tile: Tile): Unit = ???
+class Heal(name: String, caster: WhiteMage) extends ASpell(name, caster) {
   
-  // Can only be executed by a WhiteMage
-  def execute(source: WhiteMage, target: Target): Unit =
-    source.performHeal(this, target)
+  val manaCost: Double = 15
+  
+  override def getCasterBonus: Double = 
+    caster.getWeapon.map(_.getMagicDamage).getOrElse(0) / 4
+
+  def validateTarget(target: Tile): Unit = ???
+  // If target != Tile
+  // throw InvalidSpellTargetException(this, target)
 }

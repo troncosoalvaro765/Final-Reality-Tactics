@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package items.weapons
 
 import entities.Entity
-
+import cl.uchile.dcc.entities.characters.Character
 import items.Item
 
 trait Weapon extends Item{
@@ -11,10 +11,13 @@ trait Weapon extends Item{
   val weight: Double
   var owner: Option[Entity]
 
+  def equipTo(character: Character): Unit
+
   def getName: String
-  def getAtk: Int
+  def getDamage: Int
   def getWeight: Double
-  def getOwner: Entity
+  def getOwner: Option[Entity]
+  def getMagicDamage: Int
   
   def setOwner(owner: Entity): Unit
 }

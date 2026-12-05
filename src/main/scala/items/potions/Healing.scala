@@ -3,7 +3,7 @@ package items.potions
 
 import entities.characters.Character
 
-class Healing(name: String) extends APotion(name) {
+class Healing(override val name: String) extends APotion(name) {
   // Heals 20% of max hp
   def useOn(target: Character): Unit =
     target.setHp((target.getMaxHp * 0.2).toInt)

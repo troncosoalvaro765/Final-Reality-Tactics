@@ -4,16 +4,16 @@ package actions.spells
 import actions.Action
 
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
-import cl.uchile.dcc.entities.Entity
-import cl.uchile.dcc.entities.characters.magical.BlackMage
+import cl.uchile.dcc.entities.{Enemy, Entity}
+import cl.uchile.dcc.entities.characters.magical.{BlackMage, MagicalCharacter}
+import cl.uchile.dcc.items.weapons.MagicalWeapon
 import cl.uchile.dcc.map.Tile
 
-class Meteor(name: String, manaCost: Double) extends Spell(name, manaCost) {
+class Meteor(name: String, caster: BlackMage) extends ASpell(name, caster) {
 
-  override def castOn(entity: Entity): Unit = ???
-  override def castOn(tile: Tile): Unit = ???
+  val manaCost: Double = 50
 
-  // Can only be executed by a BlackMage
-  def execute(source: BlackMage, target: Target): Unit =
-    source.performMeteor(this, target)
+  def validateTarget(target: Tile): Unit = ???
+  // If target != Tile
+  // throw InvalidSpellTargetException(this, target)
 }

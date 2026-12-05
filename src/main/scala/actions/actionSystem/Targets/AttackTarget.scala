@@ -5,5 +5,5 @@ import actions.actionSystem.Target
 import actions.standardActions.Attack
 
 trait AttackTarget extends Target{
-  def receiveAttack(a: Attack): Unit
+  def receiveAttack(a: Attack, d: Int): Unit
 }

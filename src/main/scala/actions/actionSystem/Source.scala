@@ -6,6 +6,7 @@ import actions.Action
 import cl.uchile.dcc.actions.itemActions.{EquipWeapon, UsePotion}
 import cl.uchile.dcc.actions.spells.Spell
 import cl.uchile.dcc.actions.standardActions.{Attack, Move}
+import cl.uchile.dcc.exceptions.InvalidActionException
 
 import scala.collection.mutable
 import scala.collection.mutable.Set
@@ -15,12 +16,12 @@ trait Source {
   val name: String
   var possibleActions: mutable.Set[Class[_ <: Action]]
 
-  def performAttack(a: Attack, t: Target): Unit = ()
-  def performMove(m: Move, t: Target): Unit = ()
-  def performSpell(s: Spell, t: Target): Unit = ()
-  def performPotion(p: UsePotion, t: Target): Unit = ()
-  def performEquip(e: EquipWeapon, t: Target): Unit = ()
+  def performAttack(a: Attack, t: Target): Unit = throw new InvalidActionException(this)
+  def performMove(m: Move, t: Target): Unit = throw new InvalidActionException(this)
+  def performSpell(s: Spell, t: Target): Unit = throw new InvalidActionException(this)
+  def performPotion(p: UsePotion, t: Target): Unit = throw new InvalidActionException(this)
+  def performEquip(e: EquipWeapon, t: Target): Unit = throw new InvalidActionException(this)
 
-  def doAction(action: Action, target: Target): Unit =
+  def execute(action: Action, target: Target): Unit =
     action.execute(this, target)
 }

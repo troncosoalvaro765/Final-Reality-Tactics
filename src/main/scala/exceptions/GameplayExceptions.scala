@@ -7,6 +7,7 @@ import entities.characters.magical.MagicalCharacter
 import items.weapons.Weapon
 import map.Tile
 
+import cl.uchile.dcc.actions.actionSystem.Source
 import cl.uchile.dcc.controller.Player
 
 abstract class GameplayExceptions(message: String) extends Exception(message)
@@ -34,6 +35,9 @@ case class NoMagicalWeaponException(character: MagicalCharacter)
 
 case class InvalidWeaponException(character: Character, weapon: Weapon)
   extends GameplayExceptions(s"${character.name} can't equip ${weapon.name}")
+
+case class InvalidActionException(source: Source)
+  extends GameplayExceptions(s"${source.name} can´t execute this action!")
 
 // I still have to implement tests for this one!!
 case class DefeatedSignal(player: Player)

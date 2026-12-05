@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package entities
 
-import cl.uchile.dcc.actions.spells.Spell
+import cl.uchile.dcc.actions.spells.{Meteor, Spell, Thunder}
 import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.Targets.{AttackTarget, SpellTarget}
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
@@ -37,10 +37,13 @@ trait Entity extends Source with AttackTarget with SpellTarget {
   def setDefense(amount: Double): Unit
   def setCurrentTile(tile: Tile): Unit
   
+  // Perform
+  def performAttack(a: Attack, t: Target): Unit
+  def performMove(m: Move, t: Target): Unit
 
-  // All Entities can receive an attack or a spell
-  def receiveAttack(attack: Attack): Unit
-  def receiveSpell(attack: Spell): Unit
-
-
+  // All Entities can receive an attack or a spell (Meteor and Thunder)
+  def receiveAttack(attack: Attack, damage: Int): Unit
+  def receiveMeteor(attack: Meteor): Unit
+  def receiveThunder(attack: Thunder): Unit
+  
 }

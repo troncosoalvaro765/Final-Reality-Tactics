@@ -1,6 +1,8 @@
 package cl.uchile.dcc
 package items.weapons
 
-abstract class AMagicalWeapon extends AWeapon {
+abstract class MagicalWeapon extends AWeapon {
   val magicDamage: Int
+  
+  override def getMagicDamage: Int = magicDamage
 }

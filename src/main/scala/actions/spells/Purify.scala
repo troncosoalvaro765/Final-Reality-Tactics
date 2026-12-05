@@ -3,14 +3,19 @@ package actions.spells
 
 import actions.Action
 
-import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.entities.{Enemy, Entity}
+import cl.uchile.dcc.entities.characters.magical.{MagicalCharacter, WhiteMage}
+import cl.uchile.dcc.items.weapons.{MagicalWeapon, Weapon}
 import cl.uchile.dcc.map.Tile
 
-class Purify(name: String, manaCost: Double) extends Spell(name, manaCost) {
+class Purify(name: String, caster: WhiteMage) extends ASpell(name, caster) {
 
-  override def castOn(entity: Entity): Unit = ???
+  val manaCost: Double = 25
 
-  def validateTarget(target: Entity): Unit = ???
+  override def getCasterBonus: Double =
+    caster.getWeapon.map(_.getMagicDamage).getOrElse(0) / 2
+
+  def validateTarget(target: Enemy): Unit = ???
   // If target != Enemy
   // throw InvalidSpellTargetException(this, target)
 }

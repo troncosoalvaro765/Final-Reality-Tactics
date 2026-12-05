@@ -9,14 +9,19 @@ import cl.uchile.dcc.items.weapons.basic.{Bow, Dagger, Sword}
 import cl.uchile.dcc.items.weapons.magical.Wand
 import cl.uchile.dcc.map.Tile
 
-class Archer (name: String, currentTile: Tile) extends Character(name, currentTile) {
+class Archer (override val name: String,
+              currentTile: Tile,
+              override val maxHp: Int = 1) extends Character(name, currentTile) {
   // Starting values of the class
-  var defense: Double = 1.0
-  var weight: Double = 1.0
-  var weapon: Weapon = new Bow("Basic Bow")
+  var defense: Double = 2.0
+  var weight: Double = 3.0
+  var weapon: Option[Weapon] = None
 
   allowedWeapons += classOf[Bow]
   allowedWeapons += classOf[Sword]
   allowedWeapons += classOf[Wand]
-  
+
+  override def equipSword(s: Sword): Unit = setWeapon(s)
+  override def equipBow(b: Bow): Unit = setWeapon(b)
+  override def equipWand(w: Wand): Unit = setWeapon(w)
 }

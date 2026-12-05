@@ -7,7 +7,7 @@ import cl.uchile.dcc.exceptions.{DefeatedEntityException, GameplayExceptions, In
 import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.actions.itemActions.{EquipWeapon, ItemAction, UsePotion}
-import cl.uchile.dcc.actions.spells.Spell
+import cl.uchile.dcc.actions.spells.{Meteor, Spell, Thunder}
 import cl.uchile.dcc.actions.standardActions.{Attack, Move}
 import cl.uchile.dcc.map.Tile
 
@@ -53,25 +53,25 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
   def getPossibleActions: Set[Class[_ <: Action]] = possibleActions
 
   def getAction(action: Class[_ <: Action]): Option[Class[? <: Action]] = possibleActions.find(_ == action)
-
-
-  // This method is only used if the action is an attack
-  override def performAttack(attack: Attack, target: Target): Unit =
-    target.receiveAttack(attack, attack.damage)
-
+  
   // this method is only used if the action is a move
   override def performMove(m: Move, t: Target): Unit =
     ???
-
-
+  
   // All entities can receive an attack or a spell
   // This method only accepts Attack class actions
-  override def receiveAttack(attack: Attack): Unit =
-    setHp(-attack.damage + defense.toInt)
+  override def receiveAttack(attack: Attack, damage: Int): Unit =
+    setHp(-damage + defense.toInt)
 
-  override def receiveSpell(action: Spell): Unit =
-    action.castOn(this)
+  override def receiveMeteor(meteor: Meteor): Unit =
+    // Reduces target hp by magicDamage of the caster, calculated through casterBonus
+    this.setHp( -meteor.getCasterBonus.asInstanceOf[Int])
 
+  override def receiveThunder(thunder: Thunder): Unit =
+    // Reduces target hp by magicDamage of the caster, calculated through casterBonus
+    this.setHp(-thunder.getCasterBonus.asInstanceOf[Int])
+  
+  
   // EXCEPTIONS
 
   def checkCanAct(): Unit =
