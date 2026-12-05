@@ -7,6 +7,9 @@ import cl.uchile.dcc.items.weapons.Weapon
 
 abstract class ASpell(val name: String, val caster: MagicalCharacter) extends Spell {
 
-  def getCasterBonus: Double =
-    caster.getWeapon.map(_.getMagicDamage).getOrElse(0)
+  /** Magic attack points of the caster's equipped weapon (0 if it has none). */
+  protected def magicDamage: Double =
+    caster.getWeapon.map(_.getMagicDamage).getOrElse(0) * caster.getSpellMultiplier
+
+  def getCasterBonus: Double = magicDamage
 }

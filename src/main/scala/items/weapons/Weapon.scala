@@ -10,6 +10,8 @@ trait Weapon extends Item{
   val damage: Int
   val weight: Double
   var owner: Option[Entity]
+  
+  val isMagical: Boolean
 
   def equipTo(character: Character): Unit
 

@@ -12,10 +12,5 @@ class Purify(name: String, caster: WhiteMage) extends ASpell(name, caster) {
 
   val manaCost: Double = 25
 
-  override def getCasterBonus: Double =
-    caster.getWeapon.map(_.getMagicDamage).getOrElse(0) / 2
-
-  def validateTarget(target: Enemy): Unit = ???
-  // If target != Enemy
-  // throw InvalidSpellTargetException(this, target)
+  override def getCasterBonus: Double = magicDamage / 2
 }

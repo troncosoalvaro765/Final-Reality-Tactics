@@ -18,7 +18,7 @@ class CharacterTest extends FunSuite {
   var magoNegro: Character = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    caballero = new Character("Caballero", new Knight)
+    caballero = new Knight()
     arquero  = new Character("Arquero", new Archer)
     ladron = new Character("Ladron", new Thief)
     magoBlanco = new Character("MagoBlanco", new WhiteMage)

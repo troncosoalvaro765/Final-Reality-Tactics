@@ -13,10 +13,5 @@ class Heal(name: String, caster: WhiteMage) extends ASpell(name, caster) {
   
   val manaCost: Double = 15
   
-  override def getCasterBonus: Double = 
-    caster.getWeapon.map(_.getMagicDamage).getOrElse(0) / 4
-
-  def validateTarget(target: Tile): Unit = ???
-  // If target != Tile
-  // throw InvalidSpellTargetException(this, target)
+  override def getCasterBonus: Double = magicDamage/ 4
 }

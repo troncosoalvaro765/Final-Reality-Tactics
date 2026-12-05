@@ -11,6 +11,7 @@ import cl.uchile.dcc.entities.characters.nonMagical.Knight
 abstract class AWeapon extends Weapon {
 
   var owner: Option[Entity] = None
+  override val isMagical: Boolean = false
 
   override def getOwner: Option[Entity] = owner
   override def getName: String = name

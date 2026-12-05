@@ -28,7 +28,6 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
   def getCurrentTile: Tile = currentTile
 
   def getActionBar: Double = actionBar
-  def getActionBarMax: Double = actionBar
 
   // Setters
   def raiseActionBar(k: Double): Unit =
@@ -61,15 +60,15 @@ abstract class AEntity (val name: String, var currentTile: Tile, val maxHp: Int 
   // All entities can receive an attack or a spell
   // This method only accepts Attack class actions
   override def receiveAttack(attack: Attack, damage: Int): Unit =
-    setHp(-damage + defense.toInt)
+    setHp(math.max(0.0, damage - defense).toInt)
 
   override def receiveMeteor(meteor: Meteor): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
-    this.setHp( -meteor.getCasterBonus.asInstanceOf[Int])
+    this.setHp(math.max(0.0,-meteor.getCasterBonus).toInt)
 
   override def receiveThunder(thunder: Thunder): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
-    this.setHp(-thunder.getCasterBonus.asInstanceOf[Int])
+    this.setHp(math.max(0.0,-thunder.getCasterBonus).toInt)
   
   
   // EXCEPTIONS

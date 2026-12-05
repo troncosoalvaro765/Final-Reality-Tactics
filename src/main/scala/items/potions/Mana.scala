@@ -3,9 +3,10 @@ package items.potions
 
 
 import cl.uchile.dcc.entities.characters.magical.MagicalCharacter
+import entities.characters.Character
 
 class Mana(override val name: String) extends APotion(name) {
-  // Restores 30% of max mana
-  def useOn(target: MagicalCharacter): Unit =
-    target.setMana((target.getMaxMana * 0.3).toInt)
+  /** Percentage of the maximum mana that is restored. */
+  val restoreFraction: Double = 0.3
+  override def useOn(target: Character): Unit = target.receiveManaPotion(this)
 }

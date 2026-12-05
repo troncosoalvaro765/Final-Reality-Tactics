@@ -13,8 +13,8 @@ import cl.uchile.dcc.map.Tile
 
 class BlackMage (override val name: String,
                  currentTile: Tile,
-                 maxMana: Double = 50,
-                 override val maxHp: Int = 1) extends MagicalCharacter(name, currentTile, maxHp) {
+                 override val maxHp: Int = 1,
+                 maxMana: Int = 50) extends MagicalCharacter(name, currentTile, maxHp, maxMana) {
   // Starting values of the class
   var defense: Double = 3.0
   var weight: Double = 3.0
@@ -25,18 +25,21 @@ class BlackMage (override val name: String,
   allowedWeapons += classOf[Staff]
 
   def performThunder(target: Entity): Unit = {
-    val thunder: Thunder = new Thunder("Thunder", this)
+    val thunder = new Thunder("Thunder", this)
+    checkCanCast(thunder.manaCost)
+    target.checkCanReceiveAction()
     target.receiveThunder(thunder)
-    this.setMana(thunder.manaCost)
+    setMana(-thunder.manaCost)
   }
   
   def performMeteor(target: Tile): Unit = {
     val meteor: Meteor = new Meteor("Meteor", this)
+    checkCanCast(meteor.manaCost)
     target.receiveMeteor(meteor)
-    this.setMana(meteor.manaCost)
+    setMana(-meteor.manaCost)
   }
 
   override def equipDagger(d: Dagger): Unit = setWeapon(d)
   override def equipStaff(s: Staff): Unit = setWeapon(s)
-  override def equipBow(b: Bow): Unit = setWeapon(b)
+  override def equipWand(w: Wand): Unit = setWeapon(w)
 }

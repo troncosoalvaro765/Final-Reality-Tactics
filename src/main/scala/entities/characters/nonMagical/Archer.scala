@@ -11,7 +11,7 @@ import cl.uchile.dcc.map.Tile
 
 class Archer (override val name: String,
               currentTile: Tile,
-              override val maxHp: Int = 1) extends Character(name, currentTile) {
+              override val maxHp: Int = 1) extends Character(name, currentTile, maxHp) {
   // Starting values of the class
   var defense: Double = 2.0
   var weight: Double = 3.0

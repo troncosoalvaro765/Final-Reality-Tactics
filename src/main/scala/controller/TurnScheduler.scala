@@ -1,82 +1,85 @@
 package cl.uchile.dcc
 package controller
 
-import cl.uchile.dcc.entities.characters.Character
-import cl.uchile.dcc.entities.{Enemy, Entity}
+import cl.uchile.dcc.entities.Entity
 
 import scala.collection.mutable.ArrayBuffer
 
-class TurnScheduler(private var characterList: ArrayBuffer[Character],
-                    private var enemyList: ArrayBuffer[Enemy]) {
+/** Decides which unit acts next, following the action bar rules of the game.
+ *
+ * The scheduler keeps no copy of the action bars: it reads them from the entities, so its
+ * answers are always up to date. A unit is ready when its action bar reaches its maximum.
+ *
+ * @param initialEntities the units that take part in the combat from the start.
+ */
+class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
 
-  private var entityList: ArrayBuffer[Entity] = characterList ++ enemyList
-  
-  // The double represents the action bar surplus
-  // If the double is > 0 the entity is turn-ready
-  private var entityMap: Map[Entity, Double] = {
-    entityList.map(v => v -> (v.getActionBarMax - v.getActionBar)).toMap
-  }
+  // ArrayBuffer keeps insertion order, which is used to break ties deterministically
+  private val entities: ArrayBuffer[Entity] = ArrayBuffer.from(initialEntities)
 
-  // Getters:
-  def getEntityList: ArrayBuffer[Entity] = entityList
-  
-  def getCurrentEntity: Entity = {
-    // This gets the entity (key) with the highest value
-    // If there's a tie it gets the first one it finds
-    val currEnt = entityMap.maxBy(_._2)._1
-    currEnt
-  }
+  /** The units registered in the scheduler (a copy, so callers can't modify the internal list). */
+  def getEntityList: Seq[Entity] = entities.toSeq
 
-  def getActionBarMax(entity: Entity): Double = {
-    entity.getActionBarMax
-  }
+  /** Registers a unit in the combat. Registering the same unit twice has no effect. */
+  def addEntity(entity: Entity): Unit =
+    if (!entities.contains(entity)) entities += entity
 
-  def isActionBarCompleted(entity: Entity): Boolean = {
-    if (entityMap(entity) >= 0.0) {
-      true
-    }
-    else {
-      false
-    }
-  }
+  /** Removes a unit from the combat, for example when it is defeated. */
+  def removeEntity(entity: Entity): Unit =
+    entities -= entity
 
-  // Setters
+  /** The maximum of the action bar of the unit. */
+  def getActionBarMax(entity: Entity): Double = entity.getActionBarMax
 
-  def addEntToList(entity: Entity): Unit = {
-    entityList += entity
-    entityMap = entityMap.updated(entity, entity.getActionBar -  entity.getActionBarMax)
-  }
+  /** How much the action bar of the unit exceeds its maximum (negative if it is not full). */
+  // Suggested by Claude since the previous implementation was inconsistent
+  def getSurplus(entity: Entity): Double =
+    entity.getActionBar - entity.getActionBarMax
 
-  def removeEntFromList(entity: Entity): Unit = {
-    entityList -= entity
-    entityMap = entityMap.updated(entity, entity.getActionBar -  entity.getActionBarMax)
-  }
+  /** True if the action bar of the unit is full. */
+  def isActionBarCompleted(entity: Entity): Boolean =
+    getSurplus(entity) >= 0.0
 
+  /** The living units with a full action bar, the one with the largest surplus first.
+   *
+   * Units with the same surplus keep the order in which they were registered.
+   */
+  def getReadyEntities: Seq[Entity] =
+    entities
+      .filter(e => e.getHp > 0 && isActionBarCompleted(e))
+      .sortBy(e => -getSurplus(e)) // sortBy is stable
+      .toSeq
 
-  def resetActionBar(entity: Entity): Unit = {
-    entity.resetActionBar
-    // Updates the value in entityMap
-    entityMap = entityMap.updated(entity, entity.getActionBar - entity.getActionBarMax)
-  }
-  
+  /** The unit that should act now, or None if no unit has a full action bar. */
+  def getCurrentEntity: Option[Entity] =
+    getReadyEntities.headOption
+
+  /** Raises the action bar of every living unit by k at the same time.
+   *
+   * @param k the amount to add, must be positive.
+   */
   def raiseActionBarsBy(k: Double): Unit = {
-    for (entity <- entityList) {
-      entity.raiseActionBar(k)
-    }
+    require(k > 0, "k must be positive")
+    entities.filter(_.getHp > 0).foreach(_.raiseActionBar(k))
   }
 
-  // Method that returns an array with all entities whose
-  // action bar was completed in order
-  def getReadyEntities: ArrayBuffer[Entity] = {
-    // The way to get the array was suggested by Claude
-    val readyEntities: ArrayBuffer[Entity] =
-      entityMap
-        .filter { case (_, v) => v >= 0.0 }
-        .toSeq
-        .sortBy(-_._2)
-        .map(_._1)
-        .to(ArrayBuffer)
-
-    readyEntities
+  /** Returns the unit that gets the next turn.
+   *
+   * If some unit is already ready (it was left over from a previous round), it is returned
+   * without touching the bars. Otherwise all the bars are raised by k, repeatedly, until
+   * at least one unit is ready.
+   *
+   * @param k the amount added to every bar on each step, must be positive.
+   * @throws IllegalArgumentException if there is no living unit.
+   */
+  def nextEntity(k: Double): Entity = {
+    require(k > 0, "k must be positive")
+    require(entities.exists(_.getHp > 0), "There are no living units to schedule")
+    while (getReadyEntities.isEmpty) raiseActionBarsBy(k)
+    getReadyEntities.head
   }
+
+  /** Empties the action bar of the unit, after it has finished its turn. */
+  def resetActionBar(entity: Entity): Unit =
+    entity.resetActionBar
 }

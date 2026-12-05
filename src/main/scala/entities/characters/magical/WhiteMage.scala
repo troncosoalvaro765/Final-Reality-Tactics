@@ -14,8 +14,8 @@ import cl.uchile.dcc.map.Tile
 
 class WhiteMage (override val name: String,
                  currentTile: Tile,
-                 maxMana: Double = 50,
-                 override val maxHp: Int = 1) extends MagicalCharacter(name, currentTile, maxHp) {
+                 override val maxHp: Int = 1,
+                 maxMana: Int = 50) extends MagicalCharacter(name, currentTile, maxHp, maxMana) {
   // Starting values of the class
   var defense: Double = 2.0
   var weight: Double = 2.0

@@ -12,8 +12,8 @@ import cl.uchile.dcc.actions.actionSystem.Targets.PotionTarget
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.actions.spells.{Heal, Spell}
 import cl.uchile.dcc.actions.standardActions.{Attack, Move}
-import cl.uchile.dcc.exceptions.{InvalidWeaponException, NoWeaponException}
-import cl.uchile.dcc.items.potions.Potion
+import cl.uchile.dcc.exceptions.{InvalidPotionException, InvalidWeaponException, ItemNotInInventoryException, NoWeaponException}
+import cl.uchile.dcc.items.potions.{MagicalStrength, Mana, Potion}
 import cl.uchile.dcc.items.weapons.basic.{Bow, Dagger, Sword}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
@@ -23,22 +23,31 @@ abstract class Character(override val name: String, currentTile: Tile, override 
   extends AEntity(name, currentTile, maxHp) with PotionTarget{
   // Characters can also receive the effects of potions
 
-  var weapon: Option[Weapon]
+  protected var weapon: Option[Weapon]
   val allowedWeapons: mutable.Set[Class[_ <: Weapon]] = mutable.Set()
+  protected var inventory: Set[Item] = Set()
 
-  var actionBarMax: Double = getWeight + 0.5 * getWeapon.map(_.getWeight).getOrElse(0.0)
+  /** The action bar maximum: the unit's weight plus half the weight of its equipped weapon. */
+  def getActionBarMax: Double =
+    getWeight + 0.5 * getWeapon.map(_.getWeight).getOrElse(0.0)
+
   var actionBar: Double = 0
+
+  /** True if this character's class may equip weapons of the given class (Table 1). */
+  def canEquip(weaponClass: Class[_ <: Weapon]): Boolean =
+    allowedWeapons.contains(weaponClass)
 
   // All characters are able to equip weapons and perform itemActions
   possibleActions += classOf[EquipWeapon]
   possibleActions += classOf[ItemAction]
 
-  // All characters have an inventory
-  var inventory: Set[Item] = Set()
-
   // Getters
   def getWeapon: Option[Weapon] = weapon
   def getMaxHp: Int = maxHp
+  def addItem(item: Item): Unit = inventory += item
+  def removeItem(item: Item): Unit = inventory -= item
+  def hasItem(item: Item): Boolean = inventory.contains(item)
+
 
   // Setters
   def setWeapon(newWeapon: Weapon): Unit =
@@ -63,15 +72,24 @@ abstract class Character(override val name: String, currentTile: Tile, override 
     target.receiveAttack(attack, getWeapon.map(_.getDamage).getOrElse(0))
 
   // receive
-  override def receivePotion(action: UsePotion): Unit =
-    action.potion.useOn(this) // Depends on the potion class :(
+  def receiveManaPotion(potion: Mana): Unit = throw InvalidPotionException(this, potion)
+
+  def receiveMagicalStrengthPotion(potion: MagicalStrength): Unit =
+    throw InvalidPotionException(this, potion)
+
+  override def receivePotion(action: UsePotion): Unit = {
+    checkCanAct()
+    if (!hasItem(action.potion)) throw ItemNotInInventoryException(this, action.potion)
+    action.potion.useOn(this) // may throw, and then the potion is not consumed
+    removeItem(action.potion)
+  }
   
   override def receiveEquip(action: EquipWeapon): Unit =
     action.weapon.equipTo(this)
   
   // Only characters can receive a heal spell
   def receiveHeal(heal: Heal): Unit =
-    this.setHp( ((this.getHp*0.2) + heal.getCasterBonus).asInstanceOf[Int] )
+    this.setHp( (this.getMaxHp*0.2 + heal.getCasterBonus).asInstanceOf[Int] )
     
   // equip methods
 

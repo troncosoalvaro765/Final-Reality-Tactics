@@ -10,21 +10,56 @@ import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.actions.spells.Spell
 import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.exceptions.{InsufficientManaException, NoMagicalWeaponException}
+import cl.uchile.dcc.items.potions.{MagicalStrength, Mana}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
 abstract class MagicalCharacter(override val name: String,
                                 currentTile: Tile,
-                                maxMana: Double = 50,
-                                override val maxHp: Int = 1) extends Character(name, currentTile, maxHp) {
+                                override val maxHp: Int = 1,
+                                maxMana: Int = 50) extends Character(name, currentTile, maxHp) {
 
-  var mana: Double = maxMana / 2
+  private var mana: Double = maxMana / 2.0
 
   allowedWeapons += classOf[Wand]
   allowedWeapons += classOf[Staff]
   
   def getMaxMana: Double = maxMana
-  
-  def setMana(amount: Double): Unit =
+
+  /** Alters the value of mana by a certain amount
+   * 
+   * @param amount the amount mana is modified by
+   */
+  def setMana(amount: Double): Unit = {
     mana += amount
-  
+    if mana<0 then mana = 0
+  }
+
+  /** Checks that this character can cast a spell of the given cost, changing nothing.
+   *
+   * @throws NoHealthException         if the character is knocked out.
+   * @throws NoMagicalWeaponException  if it has no magical weapon equipped.
+   * @throws InsufficientManaException if its mana is lower than the cost.
+   */
+  protected def checkCanCast(cost: Double): Unit = {
+    checkCanAct()
+    if (!getWeapon.exists(_.isMagical)) throw NoMagicalWeaponException(this)
+    if (mana < cost) throw InsufficientManaException(cost, mana)
+  }
+
+  private var spellMultiplier: Double = 1.0
+
+  def getSpellMultiplier: Double = spellMultiplier
+
+  override def receiveManaPotion(potion: Mana): Unit =
+    setMana(getMaxMana * potion.restoreFraction)
+
+  override def receiveMagicalStrengthPotion(potion: MagicalStrength): Unit =
+    spellMultiplier = potion.multiplier
+
+  /** Finishes a successful cast: spends the mana and uses up any Magical Strength boost. */
+  protected def completeCast(cost: Double): Unit = {
+    mana -= cost
+    spellMultiplier = 1.0
+  }
 }

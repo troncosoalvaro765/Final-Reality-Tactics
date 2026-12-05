@@ -12,8 +12,4 @@ import cl.uchile.dcc.map.Tile
 class Meteor(name: String, caster: BlackMage) extends ASpell(name, caster) {
 
   val manaCost: Double = 50
-
-  def validateTarget(target: Tile): Unit = ???
-  // If target != Tile
-  // throw InvalidSpellTargetException(this, target)
 }

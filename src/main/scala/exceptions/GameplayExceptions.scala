@@ -9,6 +9,8 @@ import map.Tile
 
 import cl.uchile.dcc.actions.actionSystem.Source
 import cl.uchile.dcc.controller.Player
+import cl.uchile.dcc.items.Item
+import cl.uchile.dcc.items.potions.Potion
 
 abstract class GameplayExceptions(message: String) extends Exception(message)
 
@@ -43,3 +45,8 @@ case class InvalidActionException(source: Source)
 case class DefeatedSignal(player: Player)
   extends GameplayExceptions(s"${player.getName} was defeated!")
 
+case class ItemNotInInventoryException(character: Character, item: Item)
+  extends GameplayExceptions(s"${character.name} doesn't have ${item.name} in the inventory")
+
+case class InvalidPotionException(character: Character, potion: Potion)
+  extends GameplayExceptions(s"${character.name} can't use ${potion.name}")
