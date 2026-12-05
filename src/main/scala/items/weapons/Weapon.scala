@@ -6,7 +6,6 @@ import cl.uchile.dcc.entities.characters.Character
 import items.Item
 
 trait Weapon extends Item{
-  val name: String
   val damage: Int
   val weight: Double
   var owner: Option[Entity]
@@ -14,8 +13,6 @@ trait Weapon extends Item{
   val isMagical: Boolean
 
   def equipTo(character: Character): Unit
-
-  def getName: String
   def getDamage: Int
   def getWeight: Double
   def getOwner: Option[Entity]

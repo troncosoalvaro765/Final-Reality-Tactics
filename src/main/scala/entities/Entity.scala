@@ -11,13 +11,6 @@ import cl.uchile.dcc.items.weapons.Weapon
 import cl.uchile.dcc.map.Tile
 
 trait Entity extends Source with AttackTarget with SpellTarget {
-  val name: String
-  var hp: Int
-  var defense: Double
-  var weight: Double
-  
-  var actionBar: Double
-  var currentTile: Tile
 
   // Getters
   def getName: String

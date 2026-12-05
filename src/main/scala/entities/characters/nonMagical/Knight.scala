@@ -10,11 +10,7 @@ import cl.uchile.dcc.map.Tile
 
 class Knight (override val name: String, 
               currentTile: Tile, 
-              override val maxHp: Int = 1) extends Character(name, currentTile, maxHp) {
-  // Valores Iniciales de la clase (A implementar luego, por ahora todos son 1 pero podrían valiar)
-  var defense: Double = 4.0
-  var weight: Double = 5.0
-  var weapon: Option[Weapon] = None
+              override val maxHp: Int = 1) extends Character(name, currentTile, maxHp, defense = 4.0, weight = 5.0) {
 
   allowedWeapons += classOf[Sword]
   allowedWeapons += classOf[Dagger]

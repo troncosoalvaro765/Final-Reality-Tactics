@@ -14,7 +14,7 @@ import scala.collection.mutable.Set
 trait Source {
   // For now, a source can only be an entity
   val name: String
-  var possibleActions: mutable.Set[Class[_ <: Action]]
+  def getPossibleActions: Set[Class[_ <: Action]]
 
   def performAttack(a: Attack, t: Target): Unit = throw new InvalidActionException(this)
   def performMove(m: Move, t: Target): Unit = throw new InvalidActionException(this)
@@ -23,7 +23,7 @@ trait Source {
   def performEquip(e: EquipWeapon, t: Target): Unit = throw new InvalidActionException(this)
 
   def execute(action: Action, target: Target): Unit = {
-    if (!possibleActions.exists(_.isAssignableFrom(action.getClass)))
+    if (!getPossibleActions.exists(_.isAssignableFrom(action.getClass)))
       throw new InvalidActionException(this)
     action.execute(this, target)
   }

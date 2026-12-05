@@ -14,10 +14,12 @@ import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidActionExcepti
 import cl.uchile.dcc.items.potions.{MagicalStrength, Mana}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
-abstract class MagicalCharacter(override val name: String,
+abstract class MagicalCharacter(name: String,
                                 currentTile: Tile,
-                                override val maxHp: Int = 1,
-                                maxMana: Int = 50) extends Character(name, currentTile, maxHp) {
+                                maxHp: Int = 1,
+                                private val maxMana: Int,
+                                defense: Double,
+                                weight: Double) extends Character(name, currentTile, maxHp, defense, weight) {
 
   private var mana: Double = maxMana / 2.0
 

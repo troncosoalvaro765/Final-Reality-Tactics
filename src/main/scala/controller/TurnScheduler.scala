@@ -46,7 +46,7 @@ class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
    */
   def getReadyEntities: Seq[Entity] =
     entities
-      .filter(e => e.getHp > 0 && isActionBarCompleted(e))
+      .filter(e => !e.isDefeated && isActionBarCompleted(e))
       .sortBy(e => -getSurplus(e)) // sortBy is stable
       .toSeq
 

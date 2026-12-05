@@ -11,15 +11,12 @@ import cl.uchile.dcc.items.weapons.basic.{Bow, Dagger}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 import cl.uchile.dcc.map.Tile
 
-class BlackMage (override val name: String,
+class BlackMage (name: String,
                  currentTile: Tile,
-                 override val maxHp: Int = 1,
-                 maxMana: Int = 50) extends MagicalCharacter(name, currentTile, maxHp, maxMana) {
-  // Starting values of the class
-  var defense: Double = 3.0
-  var weight: Double = 3.0
-  var weapon: Option[Weapon] = None
-
+                 maxHp: Int = 1,
+                 maxMana: Int)
+  extends MagicalCharacter(name, currentTile, maxHp, maxMana,  defense = 3.0, weight = 3.0) {
+  
   allowedWeapons += classOf[Dagger]
   allowedWeapons += classOf[Wand]
   allowedWeapons += classOf[Staff]

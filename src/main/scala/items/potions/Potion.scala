@@ -9,8 +9,5 @@ import cl.uchile.dcc.actions.itemActions.{ItemAction, UsePotion}
 import cl.uchile.dcc.entities.characters.Character
 
 trait Potion extends Item {
-  val name: String
-  def getName: String
-  
   def useOn(character: Character): Unit
 }

@@ -11,11 +11,7 @@ import cl.uchile.dcc.map.Tile
 
 class Thief (override val name: String,
              currentTile: Tile,
-             override val maxHp: Int = 1) extends Character(name, currentTile, maxHp) {
-  // Starting values for the class
-  var defense: Double = 3.0
-  var weight: Double = 2.0
-  var weapon: Option[Weapon] = None
+             override val maxHp: Int = 1) extends Character(name, currentTile, maxHp, defense = 3.0, weight = 2.0) {
 
   allowedWeapons += classOf[Dagger]
   allowedWeapons += classOf[Sword]

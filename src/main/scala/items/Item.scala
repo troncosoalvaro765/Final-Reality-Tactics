@@ -6,5 +6,5 @@ import cl.uchile.dcc.actions.itemActions.UsePotion
 
 trait Item {
   val name: String
-  def getName: String
+  def getName: String = name
 }

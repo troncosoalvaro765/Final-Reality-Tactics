@@ -15,11 +15,15 @@ import scala.collection.mutable
 import scala.collection.mutable.Set
 
 abstract class AEntity (val name: String,
-                        var currentTile: Tile,
-                        val maxHp: Int = 1) extends Entity {
-  
-  var hp: Int = maxHp
-  
+                        private var currentTile: Tile,
+                        val maxHp: Int,
+                        private var defense: Double,
+                        private val weight: Double) extends Entity {
+
+  private var hp: Int = maxHp
+  private var actionBar: Double = 0
+
+
   def isDefeated: Boolean =
     hp <= 0
 
@@ -49,8 +53,7 @@ abstract class AEntity (val name: String,
 
   // ACTIONS
   // These are actions every Entity can perform
-  var possibleActions: Set[Class[_ <: Action]] = Set(classOf[Move], classOf[Attack])
-  // I made it a map because an entity might have multiple different attacks or ways to move
+  val possibleActions: mutable.Set[Class[_ <: Action]] = mutable.Set(classOf[Move], classOf[Attack])
 
   // Specific entities or classes may be able to perform more, but never fewer actions
   def getPossibleActions: Set[Class[_ <: Action]] = possibleActions
@@ -92,7 +95,7 @@ abstract class AEntity (val name: String,
   // EXCEPTIONS
 
   def checkCanAct(): Unit =
-    if (hp <= 0) throw NoHealthException(this)
+    if (isDefeated) throw NoHealthException(this)
 
   override def checkCanReceiveAction(): Unit =
     if (isDefeated) throw DefeatedEntityException(this)

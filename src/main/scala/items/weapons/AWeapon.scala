@@ -14,7 +14,6 @@ abstract class AWeapon extends Weapon {
   override val isMagical: Boolean = false
 
   override def getOwner: Option[Entity] = owner
-  override def getName: String = name
   override def getDamage: Int = damage
   override def getWeight: Double = weight
 

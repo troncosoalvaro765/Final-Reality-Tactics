@@ -116,11 +116,11 @@ class GameController(turnScheduler: TurnScheduler,
   /** Takes defeated units out of the scheduler and lets the players check their status. */
   private def removeDefeated(): Unit =
     players.foreach { player =>
-      player.getEntities.filter(_.getHp <= 0).foreach(turnScheduler.removeEntity)
+      player.getEntities.filter(_.isDefeated).foreach(turnScheduler.removeEntity)
       player.checkDefeat()
     }
 
-  override def update(subject: Subject, response: Any): Unit = 
+  override def update(subject: Subject, response: Any): Unit =
     response match {
       case DefeatedSignal(_) => gameOver = true
       case _ => ()
@@ -133,7 +133,7 @@ class GameController(turnScheduler: TurnScheduler,
     player.addEntity(entity)
     turnScheduler.addEntity(entity)
   }
-  
+
   /** Creates both sides, with random stats,items and positions on the map.
    *
    * @param kinds the class of each character to create.

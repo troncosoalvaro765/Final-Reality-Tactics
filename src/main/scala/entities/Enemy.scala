@@ -16,7 +16,7 @@ class Enemy(override val name: String,
             override val maxHp: Int,
             var damage: Int, 
             var defense: Double,
-            var weight: Double) extends AEntity(name, tile, maxHp)  with Source with Target {
+            var weight: Double) extends AEntity(name, tile, maxHp, defense, weight)  with Source with Target {
 
   /** The action bar maximum of an enemy is just its weight. */
   def getActionBarMax: Double = weight

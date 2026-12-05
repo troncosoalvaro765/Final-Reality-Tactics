@@ -19,11 +19,14 @@ import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
 import scala.collection.mutable
 
-abstract class Character(override val name: String, currentTile: Tile, override val maxHp: Int = 1) 
-  extends AEntity(name, currentTile, maxHp) with PotionTarget{
+abstract class Character(name: String,
+                         currentTile: Tile,
+                         maxHp: Int = 1,
+                         defense: Double,
+                         weight: Double) extends AEntity(name, currentTile, maxHp, defense, weight) with PotionTarget{
   // Characters can also receive the effects of potions
 
-  protected var weapon: Option[Weapon]
+  protected var weapon: Option[Weapon] = None
   val allowedWeapons: mutable.Set[Class[_ <: Weapon]] = mutable.Set()
   protected var inventory: Set[Item] = Set()
 
@@ -68,7 +71,7 @@ abstract class Character(override val name: String, currentTile: Tile, override 
     checkCanAct()
     target.checkCanReceiveAction()
     // I need to check that the character is holding a weapon
-    if weapon.isEmpty then // I know IsInstanceOf is not cool this is temporary I hope
+    if weapon.isEmpty then
       throw NoWeaponException(this)
     target.receiveAttack(attack, getWeapon.map(_.getDamage).getOrElse(0))
 
