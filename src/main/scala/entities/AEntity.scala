@@ -43,7 +43,7 @@ abstract class AEntity (val name: String,
     actionBar = 0
 
   def setHp(amount: Int): Unit =
-    hp += math.max(0, math.min(maxHp, hp + amount))
+    hp = math.max(0, hp + amount)
 
   def setDefense(amount: Double): Unit =
     defense += amount

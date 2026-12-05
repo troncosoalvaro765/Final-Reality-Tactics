@@ -36,7 +36,7 @@ abstract class MagicalCharacter(name: String,
    * @param amount the amount mana is modified by
    */
   def setMana(amount: Double): Unit = {
-    mana += math.max(0.0, math.min(maxMana, mana + amount))
+    mana = math.max(0.0, mana + amount)
   }
 
   /** Checks that this character can cast a spell of the given cost, changing nothing.
