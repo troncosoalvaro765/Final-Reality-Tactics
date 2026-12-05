@@ -5,7 +5,7 @@ import actions.Action
 
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.entities.Entity
-import cl.uchile.dcc.entities.characters.magical.MagicalCharacter
+import cl.uchile.dcc.entities.characters.MagicalCharacter
 import cl.uchile.dcc.items.weapons.Weapon
 import cl.uchile.dcc.map.Tile
 

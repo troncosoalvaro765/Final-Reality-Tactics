@@ -1,9 +1,8 @@
 package cl.uchile.dcc
 package actions.spells
 
-import entities.characters.magical.MagicalCharacter
-
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
+import cl.uchile.dcc.entities.characters.MagicalCharacter
 import cl.uchile.dcc.items.weapons.Weapon
 
 abstract class ASpell(val name: String, val caster: MagicalCharacter) extends Spell {

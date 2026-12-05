@@ -7,6 +7,7 @@ import items.weapons.Weapon
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.actions.spells.{Meteor, Spell, Thunder}
 import cl.uchile.dcc.entities.Entity
+import cl.uchile.dcc.entities.characters.MagicalCharacter
 import cl.uchile.dcc.items.weapons.basic.{Bow, Dagger}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 import cl.uchile.dcc.map.Tile

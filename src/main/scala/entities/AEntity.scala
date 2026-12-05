@@ -43,7 +43,8 @@ abstract class AEntity (val name: String,
     actionBar = 0
 
   def setHp(amount: Int): Unit =
-    hp += amount
+    hp += math.max(0, math.min(maxHp, hp + amount))
+
   def setDefense(amount: Double): Unit =
     defense += amount
 
@@ -79,24 +80,27 @@ abstract class AEntity (val name: String,
   // This method only accepts Attack class actions
   override def receiveAttack(attack: Attack, damage: Int): Unit =
     setHp(- math.max(0.0, damage - defense).toInt)
-    if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
+    leaveMapIfDefeated() // a defeated unit no longer stands on the map
 
   override def receiveMeteor(meteor: Meteor): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
     this.setHp(- math.max(0.0, meteor.getCasterBonus).toInt)
-    if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
+    leaveMapIfDefeated() // a defeated unit no longer stands on the map
 
   override def receiveThunder(thunder: Thunder): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
     this.setHp(- math.max(0.0, thunder.getCasterBonus).toInt)
-    if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
+    leaveMapIfDefeated() // a defeated unit no longer stands on the map
   
-  
-  // EXCEPTIONS
+  // EXCEPTIONS (and others)
 
   def checkCanAct(): Unit =
     if (isDefeated) throw NoHealthException(this)
 
   override def checkCanReceiveAction(): Unit =
     if (isDefeated) throw DefeatedEntityException(this)
+
+  /** A defeated unit no longer stands on the map. */
+  protected def leaveMapIfDefeated(): Unit =
+    if (isDefeated) currentTile.removeEntity(this)
 }

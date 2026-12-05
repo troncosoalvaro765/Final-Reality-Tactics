@@ -1,18 +1,17 @@
 package cl.uchile.dcc
-package entities.characters.magical
+package entities.characters
 
+import actions.Action
+import actions.actionSystem.Target
+import actions.spells.Spell
 import entities.AEntity
+import entities.characters.Character
+import exceptions.{InsufficientManaException, InvalidActionException, NoMagicalWeaponException}
 import items.Item
+import items.potions.{MagicalStrength, Mana}
 import items.weapons.Weapon
+import items.weapons.magical.{Staff, Wand}
 import map.Tile
-
-import cl.uchile.dcc.actions.Action
-import cl.uchile.dcc.actions.actionSystem.Target
-import cl.uchile.dcc.actions.spells.Spell
-import cl.uchile.dcc.entities.characters.Character
-import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidActionException, NoMagicalWeaponException}
-import cl.uchile.dcc.items.potions.{MagicalStrength, Mana}
-import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
 abstract class MagicalCharacter(name: String,
                                 currentTile: Tile,
@@ -25,16 +24,19 @@ abstract class MagicalCharacter(name: String,
 
   allowedWeapons += classOf[Wand]
   allowedWeapons += classOf[Staff]
-  
+
+  /** Maximum mana points. */
   def getMaxMana: Double = maxMana
+
+  /** The current mana points. */
+  def getMana: Double = mana
 
   /** Alters the value of mana by a certain amount
    *
    * @param amount the amount mana is modified by
    */
-  def setMana(amount: Double): Unit = {
-    mana += amount
-    if mana<0 then mana = 0
+  private def setMana(amount: Double): Unit = {
+    mana += math.max(0.0, math.min(maxMana, mana + amount))
   }
 
   /** Checks that this character can cast a spell of the given cost, changing nothing.

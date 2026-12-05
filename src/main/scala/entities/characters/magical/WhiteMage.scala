@@ -7,7 +7,7 @@ import items.weapons.Weapon
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.actions.spells.{Heal, Purify, Spell}
 import cl.uchile.dcc.entities.Enemy
-import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.entities.characters.{Character, MagicalCharacter}
 import cl.uchile.dcc.items.weapons.basic.{Bow, Dagger, Sword}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 import cl.uchile.dcc.map.Tile

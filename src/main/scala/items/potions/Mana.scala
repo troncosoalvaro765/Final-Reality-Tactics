@@ -1,9 +1,7 @@
 package cl.uchile.dcc
 package items.potions
 
-
-import cl.uchile.dcc.entities.characters.magical.MagicalCharacter
-import entities.characters.Character
+import entities.characters.{Character, MagicalCharacter}
 
 class Mana(override val name: String) extends APotion(name) {
   /** Percentage of the maximum mana that is restored. */

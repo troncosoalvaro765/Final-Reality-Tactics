@@ -48,12 +48,12 @@ class GameController(turnScheduler: TurnScheduler,
   /** The player the entity belongs to */
   def getOwner(entity: Entity): Option[Player] = players.find(_.owns(entity))
 
-  /** The unit whose turn is currently on, if a turn has started and not ended. */
+  /** The entity whose turn is currently on, if a turn has started and not ended. */
   def getCurrentEntity: Option[Entity] = currentEntity
 
   def isGameOver: Boolean = gameOver
 
-  /** The player that still has living units after the game is over; None while the game is
+  /** The player that still has living entities after the game is over; None while the game is
    * running or if both sides were defeated at the same time (Can only happen with a Meteor). */
   def getWinner: Option[Player] =
     if (gameOver) players.find(!_.isDefeated) else None
@@ -61,10 +61,10 @@ class GameController(turnScheduler: TurnScheduler,
 
   // Turn logic
 
-  /** Gives the turn to the next unit.
+  /** Gives the turn to the next entity.
    *
-   * Raises all the bars until at least one unit is ready and picks the one with the largest excess.
-   * Calling it again before the turn ends returns the same unit, so a failed action does not
+   * Raises all the bars until at least one entity is ready and picks the one with the largest excess.
+   * Calling it again before the turn ends returns the same entity, so a failed action does not
    * change the turn.
    *
    * @throws IllegalStateException if the game is over.
@@ -78,42 +78,42 @@ class GameController(turnScheduler: TurnScheduler,
     }
   }
 
-  /** The current unit performs an action on a target.
+  /** The current entity performs an action on a target.
    *
-   * If the action completes, the turn ends: the unit's bar is emptied, defeated units are
+   * If the action completes, the turn ends: the entity's bar is emptied, defeated entities are
    * removed from combat and the end of the game is checked. If it throws a
-   * [[exceptions.GameplayExceptions]], nothing changes and the unit keeps its turn.
+   * [[exceptions.GameplayExceptions]], nothing changes and the entity keeps its turn.
    *
    * @throws IllegalStateException             if no turn has started.
    * @throws exceptions.InvalidTargetException if the action breaks a team rule.
    */
   def executeAction(action: Action, target: Target): Unit = {
-    val unit = currentEntity.getOrElse(
-      throw new IllegalStateException("No unit has the turn: call startTurn() first"))
-    checkTargetRules(unit, action, target)
-    unit.execute(action, target) // if this throws, the lines below never run
-    endTurn(unit)
+    val entity = currentEntity.getOrElse(
+      throw new IllegalStateException("No entity has the turn: call startTurn() first"))
+    checkTargetRules(entity, action, target)
+    entity.execute(action, target) // if this throws, the lines below never run
+    endTurn(entity)
   }
 
   /** Rules about who can be the target, which depend on the teams and so live here. */
-  private def checkTargetRules(unit: Entity, action: Action, target: Target): Unit =
+  private def checkTargetRules(entity: Entity, action: Action, target: Target): Unit =
     (action, target) match {
       // Attacks go against the enemy team
-      case (_: Attack, victim: Entity) if getOwner(victim) == getOwner(unit) =>
+      case (_: Attack, victim: Entity) if getOwner(victim) == getOwner(entity) =>
         throw InvalidTargetException(action)
-      // A unit equips and consumes its own items
-      case (_: ItemAction, _) if target ne unit =>
+      // A entity equips and consumes its own items
+      case (_: ItemAction, _) if target ne entity =>
         throw InvalidTargetException(action)
       case _ => ()
     }
 
-  private def endTurn(unit: Entity): Unit = {
-    turnScheduler.resetActionBar(unit)
+  private def endTurn(entity: Entity): Unit = {
+    turnScheduler.resetActionBar(entity)
     currentEntity = None
     removeDefeated()
   }
 
-  /** Takes defeated units out of the scheduler and lets the players check their status. */
+  /** Takes defeated entitys out of the scheduler and lets the players check their status. */
   private def removeDefeated(): Unit =
     players.foreach { player =>
       player.getEntities.filter(_.isDefeated).foreach(turnScheduler.removeEntity)
@@ -128,7 +128,7 @@ class GameController(turnScheduler: TurnScheduler,
 
   // Setup
 
-  /** Adds a unit to its player and to the scheduler */
+  /** Adds a entity to its player and to the scheduler */
   private def register(player: Player, entity: Entity): Unit = {
     player.addEntity(entity)
     turnScheduler.addEntity(entity)
@@ -138,11 +138,14 @@ class GameController(turnScheduler: TurnScheduler,
    *
    * @param kinds the class of each character to create.
    * @param numEnemies how many enemies to create.
-   * @param tiles the tiles of the map; each unit is placed on a different random one.
-   * @throws IllegalArgumentException if there are fewer tiles than units.
+   * @param tiles the tiles of the map; each entity is placed on a different random one.
+   * @throws IllegalArgumentException if there are fewer tiles than entities.
    */
   def initializeTeams(kinds: Seq[CharacterClass], numEnemies: Int, tiles: Seq[Tile]): Unit = {
-    if !(numEnemies >= 0) then throw new IllegalArgumentException
+    if !(numEnemies >= 0) then
+      throw new IllegalArgumentException("The number of enemies can't be negative")
+    if (tiles.size < kinds.size + numEnemies)
+      throw new IllegalArgumentException("There are fewer tiles than entities")
 
     val shuffled = random.shuffle(tiles)
     kinds.zip(shuffled).zipWithIndex.foreach { case ((kind, tile), i) =>

@@ -5,8 +5,7 @@ import actions.itemActions.ItemAction
 import items.Item
 
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
-import cl.uchile.dcc.entities.characters.magical.MagicalCharacter
-import cl.uchile.dcc.entities.characters.Character
+import cl.uchile.dcc.entities.characters.{Character, MagicalCharacter}
 import cl.uchile.dcc.items.weapons.Weapon
 
 class EquipWeapon(override val name: String, val weapon: Weapon) extends AbstractItemAction(name, weapon) {

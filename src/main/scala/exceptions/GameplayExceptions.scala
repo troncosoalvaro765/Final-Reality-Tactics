@@ -2,8 +2,7 @@ package cl.uchile.dcc
 package exceptions
 
 import entities.Entity
-import entities.characters.Character
-import entities.characters.magical.MagicalCharacter
+import entities.characters.{Character, MagicalCharacter}
 import items.weapons.Weapon
 import map.Tile
 

@@ -53,11 +53,21 @@ abstract class Character(name: String,
   def hasItem(item: Item): Boolean = inventory.contains(item)
 
 
-  // Setters
-  def setWeapon(newWeapon: Weapon): Unit =
+  /** Equips a weapon
+   *
+   * The weapon must be in the inventory of this character. A failed equip keeps the previous weapon and its owner.
+   *
+   * @param newWeapon the weapon to equip; its class must be allowed for this character.
+   * @throws exceptions.NoHealthException if the character is dead.
+   * @throws exceptions.ItemNotInInventoryException if the weapon is not in the inventory.
+   */
+  def setWeapon(newWeapon: Weapon): Unit = {
     checkCanAct()
+    if (!hasItem(newWeapon)) throw ItemNotInInventoryException(this, newWeapon)
+    weapon.foreach(_.owner = None) // the old weapon is released
+    newWeapon.setOwner(this)
     weapon = Some(newWeapon)
-  
+  }
 
   // ACTIONS
   // perform

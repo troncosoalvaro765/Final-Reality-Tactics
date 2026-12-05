@@ -25,6 +25,7 @@ class Enemy(override val name: String,
 
   override def receivePurify(purify: Purify): Unit =
     this.setHp( -((this.getHp*0.15).asInstanceOf[Int] + purify.getCasterBonus.toInt))
+    leaveMapIfDefeated()
 
   override def performAttack(attack: Attack, target: Target): Unit =
     checkCanAct()

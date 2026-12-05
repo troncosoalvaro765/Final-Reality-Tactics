@@ -30,7 +30,7 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
 
   /** The tiles a unit standing here could move to. */
   def getAdjacentTiles: Set[Tile] = adjacentTiles.toSet
-  
+
   // The tile has a list of entities standing on it
   private val entList: mutable.Set[Entity] = mutable.Set()
 
@@ -77,7 +77,7 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
    */
   override def receiveMeteor(meteor: Meteor): Unit = {
     // Every entity standing on the tile receives the attack
-    for (entity <- entList)
+    for (entity <- entList.toList)
       entity.receiveMeteor(meteor)
   }
 }
