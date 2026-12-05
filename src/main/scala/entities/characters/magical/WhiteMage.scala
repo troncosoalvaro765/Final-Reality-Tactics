@@ -25,17 +25,12 @@ class WhiteMage (override val name: String,
   allowedWeapons += classOf[Wand]
   allowedWeapons += classOf[Staff]
 
-  def performHeal(target: Character): Unit = {
-    val heal: Heal = new Heal("Heal", this)
-    target.receiveHeal(heal)
-    this.setMana(heal.manaCost)
-  }
+  possibleActions += classOf[Heal]
+  possibleActions += classOf[Purify]
 
-  def performPurify(target: Enemy): Unit = {
-    val purify: Purify = new Purify("Purify", this)
-    target.receivePurify(purify)
-    this.setMana(purify.manaCost)
-  }
+  def performHeal(target: Character): Unit = execute(new Heal("Heal", this), target)
+
+  def performPurify(target: Enemy): Unit = execute(new Purify("Purify", this), target)
 
   override def equipStaff(s: Staff): Unit = setWeapon(s)
   override def equipBow(b: Bow): Unit = setWeapon(b)

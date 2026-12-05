@@ -40,6 +40,7 @@ abstract class Character(override val name: String, currentTile: Tile, override 
   // All characters are able to equip weapons and perform itemActions
   possibleActions += classOf[EquipWeapon]
   possibleActions += classOf[ItemAction]
+  possibleActions += classOf[UsePotion]
 
   // Getters
   def getWeapon: Option[Weapon] = weapon
@@ -88,7 +89,7 @@ abstract class Character(override val name: String, currentTile: Tile, override 
     action.weapon.equipTo(this)
   
   // Only characters can receive a heal spell
-  def receiveHeal(heal: Heal): Unit =
+  override def receiveHeal(heal: Heal): Unit =
     this.setHp( (this.getMaxHp*0.2 + heal.getCasterBonus).asInstanceOf[Int] )
     
   // equip methods

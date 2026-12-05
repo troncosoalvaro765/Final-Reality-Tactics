@@ -42,9 +42,7 @@ trait Entity extends Source with AttackTarget with SpellTarget {
   /** Moves the unit to an adjacent tile. */
   def moveTo(target: Tile): Unit
 
-  // All Entities can receive an attack or a spell (Meteor and Thunder)
+  // All Entities can receive an attack (spells are declared in Target)
   def receiveAttack(attack: Attack, damage: Int): Unit
-  def receiveMeteor(attack: Meteor): Unit
-  def receiveThunder(attack: Thunder): Unit
   
 }

@@ -32,7 +32,7 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
 
   /** The coordinates of the tile. */
   def getCoords: (Int, Int) = (x,y)
-  
+
   /** Getters for every adjacent tile */
   def getTopTile: Option[Tile] = top
   def getLeftTile: Option[Tile] = left
@@ -64,14 +64,14 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
    * @throws exceptions.InvalidMoveException if this tile is not adjacent to the unit's tile.
    * @throws exceptions.NoHealthException if the unit is knocked out.
    */
-  def receiveMove(action: Move): Unit =
+  override def receiveMove(action: Move): Unit =
     action.entity.moveTo(this)
 
   /** Receives a meteor that hits every entity standing on this tile
    *
    * @param meteor spell cast onto this tile
    */
-  def receiveMeteor(meteor: Meteor): Unit = {
+  override def receiveMeteor(meteor: Meteor): Unit = {
     // Every entity standing on the tile receives the attack
     for (entity <- entList)
       entity.receiveMeteor(meteor)

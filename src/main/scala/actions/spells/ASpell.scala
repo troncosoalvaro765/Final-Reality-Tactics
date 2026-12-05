@@ -3,6 +3,7 @@ package actions.spells
 
 import entities.characters.magical.MagicalCharacter
 
+import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.items.weapons.Weapon
 
 abstract class ASpell(val name: String, val caster: MagicalCharacter) extends Spell {
@@ -12,4 +13,7 @@ abstract class ASpell(val name: String, val caster: MagicalCharacter) extends Sp
     caster.getWeapon.map(_.getMagicDamage).getOrElse(0) * caster.getSpellMultiplier
 
   def getCasterBonus: Double = magicDamage
+
+  override def execute(source: Source, target: Target): Unit =
+    source.performSpell(this, target)
 }

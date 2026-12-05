@@ -22,6 +22,9 @@ trait Source {
   def performPotion(p: UsePotion, t: Target): Unit = throw new InvalidActionException(this)
   def performEquip(e: EquipWeapon, t: Target): Unit = throw new InvalidActionException(this)
 
-  def execute(action: Action, target: Target): Unit =
+  def execute(action: Action, target: Target): Unit = {
+    if (!possibleActions.exists(_.isAssignableFrom(action.getClass)))
+      throw new InvalidActionException(this)
     action.execute(this, target)
+  }
 }

@@ -10,7 +10,7 @@ import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.Target
 import cl.uchile.dcc.actions.spells.Spell
 import cl.uchile.dcc.entities.characters.Character
-import cl.uchile.dcc.exceptions.{InsufficientManaException, NoMagicalWeaponException}
+import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidActionException, NoMagicalWeaponException}
 import cl.uchile.dcc.items.potions.{MagicalStrength, Mana}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
@@ -27,7 +27,7 @@ abstract class MagicalCharacter(override val name: String,
   def getMaxMana: Double = maxMana
 
   /** Alters the value of mana by a certain amount
-   * 
+   *
    * @param amount the amount mana is modified by
    */
   def setMana(amount: Double): Unit = {
@@ -60,6 +60,15 @@ abstract class MagicalCharacter(override val name: String,
   /** Finishes a successful cast: spends the mana and uses up any Magical Strength boost. */
   protected def completeCast(cost: Double): Unit = {
     mana -= cost
+    if mana<0 then mana = 0
     spellMultiplier = 1.0
+  }
+
+  override def performSpell(s: Spell, t: Target): Unit = {
+    if (s.caster != this) throw InvalidActionException(this) // casting someone else's spell
+    checkCanCast(s.manaCost)
+    t.checkCanReceiveAction()
+    t.receiveSpell(s)
+    completeCast(s.manaCost)
   }
 }

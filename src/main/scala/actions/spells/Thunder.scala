@@ -12,4 +12,6 @@ import cl.uchile.dcc.map.Tile
 class Thunder(name: String, caster: BlackMage) extends ASpell(name, caster) {
 
   val manaCost: Double = 20
+
+  override def castOn(target: Target): Unit = target.receiveThunder(this)
 }

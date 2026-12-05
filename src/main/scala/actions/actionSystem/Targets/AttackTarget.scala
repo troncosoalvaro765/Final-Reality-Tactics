@@ -4,6 +4,6 @@ package actions.actionSystem.Targets
 import actions.actionSystem.Target
 import actions.standardActions.Attack
 
-trait AttackTarget extends Target{
+trait AttackTarget extends Target {
   def receiveAttack(a: Attack, d: Int): Unit
 }

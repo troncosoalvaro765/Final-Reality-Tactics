@@ -7,10 +7,13 @@ import entities.characters.magical.MagicalCharacter
 import items.weapons.Weapon
 import map.Tile
 
+import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.Source
 import cl.uchile.dcc.controller.Player
 import cl.uchile.dcc.items.Item
 import cl.uchile.dcc.items.potions.Potion
+
+// REMEMBER: Make specific files for different exceptions
 
 abstract class GameplayExceptions(message: String) extends Exception(message)
 
@@ -42,6 +45,7 @@ case class InvalidActionException(source: Source)
   extends GameplayExceptions(s"${source.name} can´t execute this action!")
 
 // I still have to implement tests for this one!!
+// And all of the next ones as well!!
 case class DefeatedSignal(player: Player)
   extends GameplayExceptions(s"${player.getName} was defeated!")
 
@@ -50,3 +54,6 @@ case class ItemNotInInventoryException(character: Character, item: Item)
 
 case class InvalidPotionException(character: Character, potion: Potion)
   extends GameplayExceptions(s"${character.name} can't use ${potion.name}")
+
+case class InvalidTargetException(action: Action)
+  extends GameplayExceptions(s"This target can't receive ${action.name}")

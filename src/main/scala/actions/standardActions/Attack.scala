@@ -8,7 +8,7 @@ import items.Item
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.entities.Entity
 
-class Attack(val name: String, val target: Target) extends Action {
+class Attack(val name: String) extends Action {
   
   override def execute(source: Source, target: Target): Unit =
     source.performAttack(this, target)

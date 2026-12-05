@@ -3,7 +3,9 @@ package actions.actionSystem.Targets
 
 import actions.spells.Spell
 
-trait SpellTarget {
+import cl.uchile.dcc.actions.actionSystem.Target
+
+trait SpellTarget extends Target {
 
   def receiveSpell(s: Spell): Unit
 }

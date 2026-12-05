@@ -12,4 +12,6 @@ import cl.uchile.dcc.map.Tile
 class Meteor(name: String, caster: BlackMage) extends ASpell(name, caster) {
 
   val manaCost: Double = 50
+
+  override def castOn(target: Target): Unit = target.receiveMeteor(this)
 }

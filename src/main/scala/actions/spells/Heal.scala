@@ -14,4 +14,6 @@ class Heal(name: String, caster: WhiteMage) extends ASpell(name, caster) {
   val manaCost: Double = 15
   
   override def getCasterBonus: Double = magicDamage/ 4
+
+  override def castOn(target: Target): Unit = target.receiveHeal(this)
 }

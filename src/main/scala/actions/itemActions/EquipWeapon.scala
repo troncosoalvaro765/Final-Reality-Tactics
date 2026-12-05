@@ -11,8 +11,6 @@ import cl.uchile.dcc.items.weapons.Weapon
 
 class EquipWeapon(override val name: String, val weapon: Weapon) extends AbstractItemAction(name, weapon) {
   
-  var possibleItems: Set[Item] = Set()
-  
   override def execute(source: Source, target: Target): Unit =
     source.performEquip(this, target)
 }

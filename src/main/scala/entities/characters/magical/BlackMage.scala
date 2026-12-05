@@ -24,20 +24,12 @@ class BlackMage (override val name: String,
   allowedWeapons += classOf[Wand]
   allowedWeapons += classOf[Staff]
 
-  def performThunder(target: Entity): Unit = {
-    val thunder = new Thunder("Thunder", this)
-    checkCanCast(thunder.manaCost)
-    target.checkCanReceiveAction()
-    target.receiveThunder(thunder)
-    setMana(-thunder.manaCost)
-  }
-  
-  def performMeteor(target: Tile): Unit = {
-    val meteor: Meteor = new Meteor("Meteor", this)
-    checkCanCast(meteor.manaCost)
-    target.receiveMeteor(meteor)
-    setMana(-meteor.manaCost)
-  }
+  possibleActions += classOf[Thunder]
+  possibleActions += classOf[Meteor]
+
+  def performThunder(target: Entity): Unit = execute(new Thunder("Thunder", this), target)
+
+  def performMeteor(target: Tile): Unit = execute(new Meteor("Meteor", this), target)
 
   override def equipDagger(d: Dagger): Unit = setWeapon(d)
   override def equipStaff(s: Staff): Unit = setWeapon(s)
