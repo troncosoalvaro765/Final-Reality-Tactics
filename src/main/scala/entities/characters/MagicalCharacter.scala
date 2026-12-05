@@ -35,7 +35,7 @@ abstract class MagicalCharacter(name: String,
    *
    * @param amount the amount mana is modified by
    */
-  private def setMana(amount: Double): Unit = {
+  def setMana(amount: Double): Unit = {
     mana += math.max(0.0, math.min(maxMana, mana + amount))
   }
 
