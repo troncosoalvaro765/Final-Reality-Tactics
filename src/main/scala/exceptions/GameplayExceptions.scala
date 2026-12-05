@@ -44,9 +44,6 @@ case class InvalidWeaponException(character: Character, weapon: Weapon)
 case class InvalidActionException(source: Source)
   extends GameplayExceptions(s"${source.name} can´t execute this action!")
 
-// I still have to implement tests for this one!!
-// And all of the next ones as well!!
-
 case class ItemNotInInventoryException(character: Character, item: Item)
   extends GameplayExceptions(s"${character.name} doesn't have ${item.name} in the inventory")
 

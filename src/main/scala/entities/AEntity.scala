@@ -78,17 +78,17 @@ abstract class AEntity (val name: String,
   // All entities can receive an attack or a spell
   // This method only accepts Attack class actions
   override def receiveAttack(attack: Attack, damage: Int): Unit =
-    setHp(math.max(0.0, damage - defense).toInt)
+    setHp(- math.max(0.0, damage - defense).toInt)
     if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
 
   override def receiveMeteor(meteor: Meteor): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
-    this.setHp(math.max(0.0,-meteor.getCasterBonus).toInt)
+    this.setHp(- math.max(0.0, meteor.getCasterBonus).toInt)
     if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
 
   override def receiveThunder(thunder: Thunder): Unit =
     // Reduces target hp by magicDamage of the caster, calculated through casterBonus
-    this.setHp(math.max(0.0,-thunder.getCasterBonus).toInt)
+    this.setHp(- math.max(0.0, thunder.getCasterBonus).toInt)
     if (hp == 0) currentTile.removeEntity(this) // a defeated unit no longer stands on the map
   
   

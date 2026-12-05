@@ -59,8 +59,8 @@ class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
    * @param k the amount to add, must be positive.
    */
   def raiseActionBarsBy(k: Double): Unit = {
-    require(k > 0, "k must be positive")
-    entities.filter(_.getHp > 0).foreach(_.raiseActionBar(k))
+    if (k <= 0) throw new IllegalArgumentException("k must be positive")
+    entities.filter(!_.isDefeated).foreach(_.raiseActionBar(k))
   }
 
   /** Returns the unit that gets the next turn.
@@ -70,8 +70,11 @@ class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
    * at least one unit is ready.
    *
    * @param k the amount added to every bar on each step, must be positive.
+   * @throws IllegalStateException if there is no living unit to give the turn to.
    */
   def nextEntity(k: Double): Entity = {
+    if (entities.forall(_.isDefeated))
+      throw new IllegalStateException("There are no living units in the scheduler")
     while (getReadyEntities.isEmpty) raiseActionBarsBy(k)
     getReadyEntities.head
   }

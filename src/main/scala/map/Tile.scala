@@ -26,7 +26,11 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
   var left: Option[Tile] = None
   var bottom: Option[Tile] = None
   var right: Option[Tile] = None
-  var adjacentTiles: mutable.Set[Option[Tile]] = mutable.Set(top, left, bottom, right)
+  private val adjacentTiles: mutable.Set[Tile] = mutable.Set()
+
+  /** The tiles a unit standing here could move to. */
+  def getAdjacentTiles: Set[Tile] = adjacentTiles.toSet
+  
   // The tile has a list of entities standing on it
   private val entList: mutable.Set[Entity] = mutable.Set()
 
@@ -44,8 +48,8 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
 
   /** Links this tile with another one, in both directions. Only the map builds the grid. */
   def connect(other: Tile): Unit = {
-    adjacentTiles += Some(other)
-    other.adjacentTiles += Some(this)
+    adjacentTiles += other
+    other.adjacentTiles += this
   }
 
   /** Registers a unit as standing here. Only entities call this, when they are placed or moved. */
@@ -57,7 +61,7 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
     entList -= entity
 
   /** True if a unit standing here could move to the other tile. */
-  def isAdjacentTo(other: Tile): Boolean = adjacentTiles.contains(Some(other))
+  def isAdjacentTo(other: Tile): Boolean = adjacentTiles.contains(other)
 
   /** Moves the unit of the action onto this tile.
    *

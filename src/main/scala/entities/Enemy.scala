@@ -24,7 +24,7 @@ class Enemy(override val name: String,
   var actionBar: Double = 0
 
   override def receivePurify(purify: Purify): Unit =
-    this.setHp( (this.getHp*0.15).asInstanceOf[Int] + purify.getCasterBonus.toInt)
+    this.setHp( -((this.getHp*0.15).asInstanceOf[Int] + purify.getCasterBonus.toInt))
 
   override def performAttack(attack: Attack, target: Target): Unit =
     checkCanAct()
