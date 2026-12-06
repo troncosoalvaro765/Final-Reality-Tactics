@@ -56,7 +56,7 @@ class ControllerTest extends FunSuite with TestSetup {
     register(enemySide, enemy2)
   }
 
-  // ---------- Helpers ----------
+  // Helpers
 
   private def build(random: Random = newSeededRandom(),
                     weapons: WeaponFactory = new WeaponFactory,
@@ -88,7 +88,7 @@ class ControllerTest extends FunSuite with TestSetup {
     mage
   }
 
-  // ---------- Players ----------
+  // Players 
 
   test("The controller has two players: the characters and the enemies") {
     assertEquals(game.getPlayers.size, 2)
@@ -112,7 +112,7 @@ class ControllerTest extends FunSuite with TestSetup {
     assertEquals(game.getOwner(knightAt(gameMap.getTile(1, 3).get, "Stranger")), None)
   }
 
-  // ---------- Starting a turn ----------
+  // Starting a turn 
 
   test("The first turn goes to the entity whose bar fills first") {
     assertEquals(game.startTurn(), knight: Entity)
@@ -156,7 +156,7 @@ class ControllerTest extends FunSuite with TestSetup {
     }
   }
 
-  // ---------- Executing actions ----------
+  // Executing actions 
 
   test("Executing an action without a turn started throws") {
     intercept[IllegalStateException] {
@@ -210,7 +210,7 @@ class ControllerTest extends FunSuite with TestSetup {
     assertEquals(ally.getCurrentTile.getCoords, (2, 1))
   }
 
-  // ---------- Attacks and teams ----------
+  // Attacks and teams 
 
   test("A character attacks an enemy with the damage of its weapon") {
     giveTurnTo(knight)
@@ -275,7 +275,7 @@ class ControllerTest extends FunSuite with TestSetup {
     assertEquals(game.getCurrentEntity, Some(thief))
   }
 
-  // ---------- Items ----------
+  // Items 
 
   test("A character can equip a weapon from its inventory, which ends the turn") {
     val dagger = new Dagger("Dagger", 10, 1.0)
@@ -338,7 +338,7 @@ class ControllerTest extends FunSuite with TestSetup {
     assertEquals(game.getCurrentEntity, Some(enemy))
   }
 
-  // ---------- Spells ----------
+  // Spells 
 
   test("A spell ends the turn and spends the mana of the caster") {
     val mage = addMage()
@@ -361,7 +361,7 @@ class ControllerTest extends FunSuite with TestSetup {
     assertEquals(game.getCurrentEntity, Some(mage))
   }
 
-  // ---------- Defeats and end of the game ----------
+  // Defeats and end of the game 
 
   test("A defeated entity leaves the scheduler and its tile, but the game goes on") {
     enemy2.setHp(-90) // 10 hp left
@@ -430,7 +430,7 @@ class ControllerTest extends FunSuite with TestSetup {
     assert(sched.getEntityList.isEmpty)
   }
 
-  // ---------- Notifications ----------
+  // Notifications 
 
   test("The controller ignores notifications that are not a defeat") {
     game.update(characterSide, "something else")
@@ -442,13 +442,13 @@ class ControllerTest extends FunSuite with TestSetup {
     assert(game.isGameOver)
   }
 
-  // ---------- Initializing the teams ----------
+  // Initializing the teams 
 
   private val allClasses: Seq[CharacterClass] =
     Seq(KnightClass, ArcherClass, ThiefClass, BlackMageClass, WhiteMageClass)
 
   private def charactersOf(ctrl: GameController): Seq[Character] =
-    ctrl.getPlayers(0).getEntities.collect { case c: Character => c }.toSeq
+    ctrl.getPlayers.head.getEntities.collect { case c: Character => c }.toSeq
 
   private def enemiesOf(ctrl: GameController): Seq[Enemy] =
     ctrl.getPlayers(1).getEntities.collect { case e: Enemy => e }.toSeq
@@ -465,7 +465,7 @@ class ControllerTest extends FunSuite with TestSetup {
     val (_, ctrl) = build()
     ctrl.initializeTeams(allClasses, 0, gameMap.getTiles)
     val characters = charactersOf(ctrl)
-    assert(characters(0).isInstanceOf[Knight])
+    assert(characters.head.isInstanceOf[Knight])
     assert(characters(1).isInstanceOf[Archer])
     assert(characters(2).isInstanceOf[Thief])
     assert(characters(3).isInstanceOf[BlackMage])
