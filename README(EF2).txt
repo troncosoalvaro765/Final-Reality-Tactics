@@ -1,3 +1,0 @@
-This version of the project corrects many aspects of Entrega Final 1, given the feedback and corrections. Notably, entity classes are now a subclass of the abstract class Character.
-
-Since spells may have different effects on their targets (like potions) I still haven´t implemented them properly, but my idea is to do the same thig I did with potions (with a castOn(target) method), with the catch that they can have tiles as targets as well. Given this, any spell related code should not work.
