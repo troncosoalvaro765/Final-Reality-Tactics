@@ -41,7 +41,7 @@ class ActionSystemTest extends FunSuite with TestSetup {
     probe = new ProbeTarget
   }
 
-  // Helpers 
+  // Helpers
 
   private def thunder = new Thunder("Thunder", blackMage)
   private def meteor = new Meteor("Meteor", blackMage)
@@ -150,7 +150,7 @@ class ActionSystemTest extends FunSuite with TestSetup {
     assertEquals(new PlainSource("Plain").name, "Plain")
   }
 
-  // Entities as sources 
+  // Entities as sources
 
   test("An enemy can only execute moves and attacks") {
     enemy.execute(new Attack("Attack"), probe)
@@ -180,7 +180,7 @@ class ActionSystemTest extends FunSuite with TestSetup {
     assert(probe.received.isEmpty)
   }
 
-  // Double dispatch: each action reaches the matching "receive" method 
+  // Double dispatch: each action reaches the matching "receive" method
 
   test("An attack reaches receiveAttack with the damage of the attacker") {
     enemy.execute(new Attack("Attack"), probe)
@@ -226,7 +226,7 @@ class ActionSystemTest extends FunSuite with TestSetup {
     assertEquals(probe.received.toList, List("heal", "meteor"))
   }
 
-  // Target defaults 
+  // Target defaults
 
   test("A target that supports nothing rejects every action") {
     val plain = new Target {}
@@ -263,20 +263,31 @@ class ActionSystemTest extends FunSuite with TestSetup {
     new Target {}.checkCanReceiveAction() // does nothing by default
   }
 
-  // Real targets 
+  // Real targets
 
   test("A tile only accepts moves and meteors") {
-    tile.receiveMove(new Move("Move", knight.asInstanceOf[entities.Entity].asInstanceOf[Knight]))
-    intercept[InvalidTargetException] { tile.receiveAttack(new Attack("Attack"), 10) }
+    intercept[exceptions.InvalidMoveException] {
+      tile.receiveMove(new Move("Move", knight))
+    }
+
+    intercept[InvalidTargetException] {
+      tile.receiveAttack(new Attack("Attack"), 10)
+    }
     intercept[InvalidTargetException] {
       tile.receivePotion(new UsePotion("Use", new Healing("Healing")))
     }
     intercept[InvalidTargetException] {
       tile.receiveEquip(new EquipWeapon("Equip", new Sword("Sword", 10, 1.0)))
     }
-    intercept[InvalidTargetException] { tile.receiveThunder(thunder) }
-    intercept[InvalidTargetException] { tile.receiveHeal(heal) }
-    intercept[InvalidTargetException] { tile.receivePurify(purify) }
+    intercept[InvalidTargetException] {
+      tile.receiveThunder(thunder)
+    }
+    intercept[InvalidTargetException] {
+      tile.receiveHeal(heal)
+    }
+    intercept[InvalidTargetException] {
+      tile.receivePurify(purify)
+    }
     tile.receiveMeteor(meteor) // no entity left on it that matters; it must not throw
   }
 
@@ -285,8 +296,12 @@ class ActionSystemTest extends FunSuite with TestSetup {
     enemy.receiveThunder(thunder)
     enemy.receiveMeteor(meteor)
     enemy.receivePurify(purify)
-    intercept[InvalidTargetException] { enemy.receiveHeal(heal) }
-    intercept[InvalidTargetException] { enemy.receiveMove(new Move("Move", enemy)) }
+    intercept[InvalidTargetException] {
+      enemy.receiveHeal(heal)
+    }
+    intercept[InvalidTargetException] {
+      enemy.receiveMove(new Move("Move", enemy))
+    }
     intercept[InvalidTargetException] {
       enemy.receivePotion(new UsePotion("Use", new Healing("Healing")))
     }
