@@ -11,6 +11,16 @@ import map.Tile
 
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 
+/** A hostile entity. It attacks with fixed attack points and can neither use weapons, potions
+ * nor spells, so it can only move and attack.
+ *
+ * @param name   the name of the enemy.
+ * @param tile   the tile where the enemy starts.
+ * @param maxHp  the maximum health points.
+ * @param damage the attack points; the damage it inflicts before the target's defense.
+ * @param defense the defense points.
+ * @param weight the weight, which is also its action bar maximum.
+ */
 class Enemy(override val name: String, 
             tile: Tile,
             override val maxHp: Int,

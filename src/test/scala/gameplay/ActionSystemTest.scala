@@ -201,6 +201,7 @@ class ActionSystemTest extends FunSuite with TestSetup {
   }
 
   test("Each spell reaches the receive method that matches its kind") {
+    blackMage.setMana(50) // 100: enough for Thunder (20) and Meteor (50)
     blackMage.execute(thunder, probe)
     blackMage.execute(meteor, probe)
     whiteMage.execute(heal, probe)

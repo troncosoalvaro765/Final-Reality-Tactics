@@ -9,6 +9,11 @@ import cl.uchile.dcc.entities.characters.magical.BlackMage
 import cl.uchile.dcc.items.weapons.MagicalWeapon
 import cl.uchile.dcc.map.Tile
 
+/** Black magic: reduces the health of the target entity by the magic damage. Costs 20 mana.
+ *
+ * @param name   the name of the spell.
+ * @param caster the black mage that casts it.
+ */
 class Thunder(name: String, caster: BlackMage) extends ASpell(name, caster) {
 
   val manaCost: Double = 20

@@ -12,7 +12,11 @@ import cl.uchile.dcc.factories.weapons.WeaponFactoryTrait
 
 import scala.util.Random
 
-/** Standard character factory. */
+/** Standard character factory.
+ *
+ * Creates the character class that matches the requested [[CharacterClass]]. The new character
+ * has no weapon and an empty inventory; the client gives it its resources.
+ */
 class CharacterFactory extends CharacterFactoryTrait {
 
   override def create(kind: CharacterClass, name: String, tile: Tile, maxHp: Int,

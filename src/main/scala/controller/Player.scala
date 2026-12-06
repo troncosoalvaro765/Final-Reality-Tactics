@@ -12,9 +12,12 @@ import scala.collection.mutable.ArrayBuffer
 
 /** A side of the game: it controls a group of entities (characters or enemies).
  *
+ * A player is a [[controller.observer.Subject]]: when all its entities are defeated it notifies
+ * its observers with a [[controller.observer.DefeatedSignal]], once. A player without entities
+ * counts as defeated, since it has nothing alive.
+ *
  * @param name the name of the player.
  */
-
 class Player(private val name: String) extends BaseSubject {
   // ArrayBuffer keeps the order in which the units were added
   private val entities: ArrayBuffer[Entity] = ArrayBuffer()
@@ -34,10 +37,17 @@ class Player(private val name: String) extends BaseSubject {
   /** The name of the player. */
   def getName: String = name
 
-  /** The entities controlled by this player. */
+  /** The entities controlled by this player, in the order they were added.
+   *
+   * Defeated entities are not removed from this list; use [[isDefeated]] or the entities'
+   * own status to tell them apart.
+   */
   def getEntities: ArrayBuffer[Entity] = entities
 
-  /** Notifies the observers, once, if this player has just been defeated. */
+  /** Notifies the observers, once, if this player has just been defeated.
+   * The controller calls this after every turn, so the notification is sent at the end of the
+   * turn in which the last entity fell.
+   * */
   def checkDefeat(): Unit =
     if (!defeatNotified && isDefeated) {
       defeatNotified = true

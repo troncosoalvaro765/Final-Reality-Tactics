@@ -19,6 +19,18 @@ import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 
 import scala.collection.mutable
 
+/** An entity controlled by the player that can carry an inventory, equip weapons and use
+ * potions.
+ *
+ * Each concrete class defines its defense, its weight and the weapons it can equip (Table 1 of
+ * the statement). Equipping and consuming are done through actions.
+ *
+ * @param name        the name of the character.
+ * @param currentTile the tile where the character starts.
+ * @param maxHp       the maximum health points.
+ * @param defense     the defense points.
+ * @param weight      the weight.
+ */
 abstract class Character(name: String,
                          currentTile: Tile,
                          maxHp: Int = 1,
@@ -27,6 +39,8 @@ abstract class Character(name: String,
   // Characters can also receive the effects of potions
 
   protected var weapon: Option[Weapon] = None
+
+  /** The classes of weapon this character may equip. */
   val allowedWeapons: mutable.Set[Class[_ <: Weapon]] = mutable.Set()
   protected var inventory: Set[Item] = Set()
 
@@ -46,10 +60,20 @@ abstract class Character(name: String,
   possibleActions += classOf[UsePotion]
 
   // Getters
+
+  /** The equipped weapon, if any. */
   def getWeapon: Option[Weapon] = weapon
+
+  /** The maximum health points. */
   def getMaxHp: Int = maxHp
+
+  /** Adds an item to the inventory. */
   def addItem(item: Item): Unit = inventory += item
+
+  /** Removes an item from the inventory; nothing happens if it is not there. */
   def removeItem(item: Item): Unit = inventory -= item
+
+  /** True if the item is in the inventory. */
   def hasItem(item: Item): Boolean = inventory.contains(item)
 
 
@@ -86,6 +110,11 @@ abstract class Character(name: String,
     target.receiveAttack(attack, getWeapon.map(_.getDamage).getOrElse(0))
 
   // receive
+
+  /** Receives the effect of a mana potion; only mages can. @throws exceptions.
+   *
+   * InvalidPotionException for non-magical characters.
+   */
   def receiveManaPotion(potion: Mana): Unit = throw InvalidPotionException(this, potion)
 
   def receiveMagicalStrengthPotion(potion: MagicalStrength): Unit =
@@ -107,6 +136,10 @@ abstract class Character(name: String,
     
   // equip methods
 
+  /** Equips a bow.
+   *
+   * @throws exceptions.InvalidWeaponException unless the class overrides it to allow bows.
+   */
   def equipBow(bow:Bow): Unit = throw InvalidWeaponException(this, bow)
   def equipDagger(dagger:Dagger): Unit = throw InvalidWeaponException(this, dagger)
   def equipSword(sword:Sword): Unit = throw InvalidWeaponException(this, sword)

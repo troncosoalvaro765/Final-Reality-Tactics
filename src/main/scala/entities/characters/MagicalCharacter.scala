@@ -13,6 +13,17 @@ import items.weapons.Weapon
 import items.weapons.magical.{Staff, Wand}
 import map.Tile
 
+/** A character with mana that can cast spells.
+ *
+ * It starts with half of its maximum mana. Spells need a magical weapon equipped and enough mana.
+ *
+ * @param name        the name of the character.
+ * @param currentTile the tile where the character starts.
+ * @param maxHp       the maximum health points.
+ * @param maxMana     the maximum mana points.
+ * @param defense     the defense points.
+ * @param weight      the weight.
+ */
 abstract class MagicalCharacter(name: String,
                                 currentTile: Tile,
                                 maxHp: Int = 1,
@@ -36,7 +47,7 @@ abstract class MagicalCharacter(name: String,
    * @param amount the amount mana is modified by
    */
   def setMana(amount: Double): Unit = {
-    mana = math.max(0.0, mana + amount)
+    mana = math.min(math.max(0.0, mana + amount), maxMana)
   }
 
   /** Checks that this character can cast a spell of the given cost, changing nothing.
@@ -53,6 +64,7 @@ abstract class MagicalCharacter(name: String,
 
   private var spellMultiplier: Double = 1.0
 
+  /** The multiplier that applies to the magic damage of the next spell (1.0 if there is no boost). */
   def getSpellMultiplier: Double = spellMultiplier
 
   override def receiveManaPotion(potion: Mana): Unit =

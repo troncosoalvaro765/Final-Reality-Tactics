@@ -4,7 +4,10 @@ package factories.potions
 import factories.potions.{HealingType, MagicalStrengthType, ManaType, PotionType, StrengthType}
 import items.potions.*
 
-/** Standard potion factory. */
+/** Standard potion factory.
+ *
+ * Creates the potion class that matches the requested [[PotionType]].
+ */
 class PotionFactory extends PotionFactoryTrait {
 
   override def create(kind: PotionType, name: String): Potion =

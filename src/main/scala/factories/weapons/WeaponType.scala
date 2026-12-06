@@ -10,6 +10,8 @@ sealed trait WeaponType {
   /** The class of the weapons of this type, comparable with `Character.allowedWeapons`. */
   def weaponClass: Class[_ <: Weapon]
 }
+
+/** Type of a [[items.weapons.basic.Sword]]. */
 case object SwordType extends WeaponType { val weaponClass: Class[_ <: Weapon] = classOf[Sword] }
 case object DaggerType extends WeaponType { val weaponClass: Class[_ <: Weapon] = classOf[Dagger] }
 case object BowType extends WeaponType { val weaponClass: Class[_ <: Weapon] = classOf[Bow] }

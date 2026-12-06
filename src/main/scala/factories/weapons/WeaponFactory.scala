@@ -5,7 +5,11 @@ import items.weapons.*
 import items.weapons.basic.*
 import items.weapons.magical.*
 
-/** Standard weapon factory. */
+/** Standard weapon factory.
+ *
+ * Creates the weapon class that matches the requested [[WeaponType]]. Only wands and staffs use
+ * the magic attack points; the other types ignore them.
+ */
 class WeaponFactory extends WeaponFactoryTrait {
 
   override def create(kind: WeaponType, name: String, damage: Int, weight: Double,

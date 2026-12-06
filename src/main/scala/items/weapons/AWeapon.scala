@@ -8,6 +8,8 @@ import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.entities.characters.Character
 import cl.uchile.dcc.entities.characters.nonMagical.Knight
 
+/** Base class of the common weapons: it is not magical, has no magic attack points and keeps
+ * track of its owner. */
 abstract class AWeapon extends Weapon {
 
   var owner: Option[Entity] = None

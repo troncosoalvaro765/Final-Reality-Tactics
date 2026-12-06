@@ -3,7 +3,7 @@ package entities
 
 import items.weapons.Weapon
 
-import cl.uchile.dcc.exceptions.{DefeatedEntityException, InvalidMoveException, NoHealthException}
+import cl.uchile.dcc.exceptions.{DefeatedEntityException, InvalidActionException, InvalidMoveException, NoHealthException}
 import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.actions.itemActions.{EquipWeapon, ItemAction, UsePotion}
@@ -14,6 +14,17 @@ import cl.uchile.dcc.map.Tile
 import scala.collection.mutable
 import scala.collection.mutable.Set
 
+/** Base class of the entities, with the behavior they share.
+ *
+ * The entity registers itself on its starting tile when it is created. Health is kept between
+ * 0 and `maxHp`, and a defeated entity leaves the map.
+ *
+ * @param name        the name of the entity.
+ * @param currentTile the tile where the entity starts.
+ * @param maxHp       the maximum health points; the entity starts with all of them.
+ * @param defense     the defense points.
+ * @param weight      the weight.
+ */
 abstract class AEntity (val name: String,
                         private var currentTile: Tile,
                         val maxHp: Int,
@@ -43,7 +54,7 @@ abstract class AEntity (val name: String,
     actionBar = 0
 
   def setHp(amount: Int): Unit =
-    hp = math.max(0, hp + amount)
+    hp = math.min(math.max(0, hp + amount), maxHp)
 
   def setDefense(amount: Double): Unit =
     defense += amount
@@ -54,11 +65,16 @@ abstract class AEntity (val name: String,
 
   // ACTIONS
   // These are actions every Entity can perform
+
+  /** The classes of action every entity can execute: moving and attacking. Subclasses add more. */
   val possibleActions: mutable.Set[Class[_ <: Action]] = mutable.Set(classOf[Move], classOf[Attack])
+
+  possibleActions += classOf[Move]
 
   // Specific entities or classes may be able to perform more, but never fewer actions
   def getPossibleActions: Set[Class[_ <: Action]] = possibleActions
 
+  /** Finds an action class among the ones this entity can execute, or None if it can't. */
   def getAction(action: Class[_ <: Action]): Option[Class[? <: Action]] = possibleActions.find(_ == action)
 
   /** Moves to an adjacent tile, updating both tiles.
@@ -74,6 +90,17 @@ abstract class AEntity (val name: String,
     currentTile.removeEntity(this)
     target.addEntity(this)
     currentTile = target
+  }
+
+  /** Moves the entity by delivering the move to its target (normally a tile).
+   *
+   * @throws exceptions.NoHealthException if the entity is knocked out.
+   * @throws exceptions.InvalidActionException if the move belongs to another entity.
+   */
+  override def performMove(move: Move, target: Target): Unit = {
+    checkCanAct()
+    if (move.entity ne this) throw InvalidActionException(this)
+    target.receiveMove(move)
   }
   
   // All entities can receive an attack or a spell
@@ -94,6 +121,10 @@ abstract class AEntity (val name: String,
   
   // EXCEPTIONS (and others)
 
+  /** Checks that the entity is able to act.
+   *
+   * @throws exceptions.NoHealthException if the entity is knocked out.
+   */
   def checkCanAct(): Unit =
     if (isDefeated) throw NoHealthException(this)
 

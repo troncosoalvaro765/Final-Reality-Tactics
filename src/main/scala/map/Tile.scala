@@ -13,7 +13,7 @@ import scala.collection.mutable
 
 /** A square of the map where units can stand.
  *
- * A tile knows its coordinates, its adjacent tiles and the units standing on it.
+ * A tile knows its coordinates, its adjacent tiles and the entities standing on it.
  *
  * @param x the horizontal coordinate.
  * @param y the vertical coordinate.
@@ -28,7 +28,7 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
   var right: Option[Tile] = None
   private val adjacentTiles: mutable.Set[Tile] = mutable.Set()
 
-  /** The tiles a unit standing here could move to. */
+  /** The tiles a entity standing here could move to. */
   def getAdjacentTiles: Set[Tile] = adjacentTiles.toSet
 
   // The tile has a list of entities standing on it
@@ -43,7 +43,7 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
   def getBottomTile: Option[Tile] = bottom
   def getRightTile: Option[Tile] = right
 
-  /** The units currently standing on this tile */
+  /** The entities currently standing on this tile */
   def getEntities: mutable.Set[Entity] = entList
 
   /** Links this tile with another one, in both directions. Only the map builds the grid. */
@@ -52,21 +52,21 @@ class Tile(val x: Int, val y: Int) extends MoveTarget { // The tile is initializ
     other.adjacentTiles += this
   }
 
-  /** Registers a unit as standing here. Only entities call this, when they are placed or moved. */
+  /** Registers an entity as standing here. Only entities call this, when they are placed or moved. */
   def addEntity(entity: Entity): Unit =
     entList += entity
 
-  /** Unregisters a unit from this tile. Only entities call this, when they move away. */
+  /** Unregisters an entity from this tile. Only entities call this, when they move away. */
   def removeEntity(entity: Entity): Unit =
     entList -= entity
 
-  /** True if a unit standing here could move to the other tile. */
+  /** True if an entity standing here could move to the other tile. */
   def isAdjacentTo(other: Tile): Boolean = adjacentTiles.contains(other)
 
-  /** Moves the unit of the action onto this tile.
+  /** Moves the entity of the action onto this tile.
    *
-   * @throws exceptions.InvalidMoveException if this tile is not adjacent to the unit's tile.
-   * @throws exceptions.NoHealthException if the unit is knocked out.
+   * @throws exceptions.InvalidMoveException if this tile is not adjacent to the entity's tile.
+   * @throws exceptions.NoHealthException if the entity is knocked out.
    */
   override def receiveMove(action: Move): Unit =
     action.entity.moveTo(this)

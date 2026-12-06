@@ -12,6 +12,14 @@ import cl.uchile.dcc.items.weapons.basic.{Bow, Dagger, Sword}
 import cl.uchile.dcc.items.weapons.magical.{Staff, Wand}
 import cl.uchile.dcc.map.Tile
 
+/** A mage with 2 defense and 2 weight that casts white magic ([[actions.spells.Heal]] and
+ * [[actions.spells.Purify]]) and can equip bows, wands and staffs.
+ *
+ * @param name        the name of the mage.
+ * @param currentTile the tile where it starts.
+ * @param maxHp       the maximum health points.
+ * @param maxMana     the maximum mana points.
+ */
 class WhiteMage (name: String,
                  currentTile: Tile,
                  maxHp: Int = 1,
@@ -25,8 +33,16 @@ class WhiteMage (name: String,
   possibleActions += classOf[Heal]
   possibleActions += classOf[Purify]
 
+  /** Casts Heal on a character.
+   *
+   * @param target the character healed.
+   */
   def performHeal(target: Character): Unit = execute(new Heal("Heal", this), target)
 
+  /** Casts Purify on an enemy.
+   *
+   * @param target the enemy cursed.
+   */
   def performPurify(target: Enemy): Unit = execute(new Purify("Purify", this), target)
 
   override def equipStaff(s: Staff): Unit = setWeapon(s)

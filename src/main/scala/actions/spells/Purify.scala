@@ -10,6 +10,12 @@ import cl.uchile.dcc.entities.characters.magical.WhiteMage
 import cl.uchile.dcc.items.weapons.{MagicalWeapon, Weapon}
 import cl.uchile.dcc.map.Tile
 
+/** White magic: curses the target enemy, reducing 15% of its current health plus half of the
+ * magic damage. Costs 25 mana.
+ *
+ * @param name   the name of the spell.
+ * @param caster the white mage that casts it.
+ */
 class Purify(name: String, caster: WhiteMage) extends ASpell(name, caster) {
 
   val manaCost: Double = 25

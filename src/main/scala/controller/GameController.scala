@@ -18,6 +18,34 @@ import cl.uchile.dcc.exceptions.InvalidTargetException
 
 import scala.util.Random
 
+/** Connects the model with the game flow: it owns both players, gives out the turns and decides
+ * what is allowed.
+ *
+ * The controller is the only class that knows the teams. The model entities never access it,
+ * so the rules that depend on teams (nobody attacks its own side, items are used only on
+ * oneself) are checked here, before the action reaches the entity. It is also an
+ * [[controller.observer.Observer]] of both players, to learn when one of them is defeated.
+ *
+ * A turn goes through three steps: [[startTurn]] picks the entity, [[executeAction]] performs
+ * its action (repeatable until one succeeds) and the turn ends. The game is over as soon as one
+ * side has no living entities.
+ *
+ * @param turnScheduler    decides which entity acts next.
+ * @param characterFactory creates the characters of the player.
+ * @param enemyFactory     creates the enemies.
+ * @param weaponFactory    creates the weapons given to the characters.
+ * @param potionFactory    creates the potions given to the characters.
+ * @param random           source of randomness for the stats, items and positions; give it a
+ *                         seed to get repeatable games.
+ *
+ * @example
+ * {{{
+ * val controller = new GameController(new TurnScheduler(), new CharacterFactory,
+ *   new EnemyFactory, new WeaponFactory, new PotionFactory)
+ * controller.initializeTeams(Seq(KnightClass, WhiteMageClass), 2, new GameMap(4, 4).getTiles)
+ * val entity = controller.startTurn()
+ * }}}
+ */
 class GameController(turnScheduler: TurnScheduler,
                      characterFactory: CharacterFactory,
                      enemyFactory: EnemyFactory,
@@ -51,6 +79,7 @@ class GameController(turnScheduler: TurnScheduler,
   /** The entity whose turn is currently on, if a turn has started and not ended. */
   def getCurrentEntity: Option[Entity] = currentEntity
 
+  /** True once one of the players has been defeated. */
   def isGameOver: Boolean = gameOver
 
   /** The player that still has living entities after the game is over; None while the game is
@@ -68,6 +97,7 @@ class GameController(turnScheduler: TurnScheduler,
    * change the turn.
    *
    * @throws IllegalStateException if the game is over.
+   *  @throws IllegalStateException if the game is over or no living entity remains to take the turn.
    */
   def startTurn(): Entity = {
     if (gameOver) throw new IllegalStateException("The game is over")
@@ -139,7 +169,8 @@ class GameController(turnScheduler: TurnScheduler,
    * @param kinds the class of each character to create.
    * @param numEnemies how many enemies to create.
    * @param tiles the tiles of the map; each entity is placed on a different random one.
-   * @throws IllegalArgumentException if there are fewer tiles than entities.
+   * @throws IllegalArgumentException if there are fewer tiles than entities
+   * @throws IllegalArgumentException if `numEnemies` is negative.
    */
   def initializeTeams(kinds: Seq[CharacterClass], numEnemies: Int, tiles: Seq[Tile]): Unit = {
     if !(numEnemies >= 0) then

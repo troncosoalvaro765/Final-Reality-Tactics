@@ -27,7 +27,12 @@ class GameMap(val width: Int, val height: Int) {
   /** All the tiles of the map. */
   def getTiles: Seq[Tile] = grid.flatten
 
-  /** The tile with the given coordinates, or None if they are outside the map. */
+  /** The tile with the given coordinates.
+   *
+   * @param x the column, from 1 to `width`.
+   * @param y the row, from 1 to `height`.
+   * @return the tile, or None if the coordinates are outside the map.
+   */
   def getTile(x: Int, y: Int): Option[Tile] =
     if (x >= 1 && x <= width && y >= 1 && y <= height) Some(grid(x - 1)(y - 1)) else None
 }

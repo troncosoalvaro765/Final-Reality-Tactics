@@ -10,6 +10,12 @@ import scala.collection.mutable.ArrayBuffer
  * The scheduler keeps no copy of the action bars: it reads them from the entities, so its
  * answers are always up to date. A unit is ready when its action bar reaches its maximum.
  *
+ * It never changes the order by itself: the controller asks for the next unit and, once the
+ * turn is over, tells the scheduler to empty that unit's bar. Defeated entities are ignored
+ * even if they are still registered.
+ *
+ *
+ *
  * @param initialEntities the units that take part in the combat from the start.
  */
 class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
@@ -57,6 +63,7 @@ class TurnScheduler(initialEntities: Seq[Entity] = Seq()) {
   /** Raises the action bar of every living unit by k at the same time.
    *
    * @param k the amount to add, must be positive.
+   * @throws IllegalArgumentException if `k` is not positive.
    */
   def raiseActionBarsBy(k: Double): Unit = {
     if (k <= 0) throw new IllegalArgumentException("k must be positive")
