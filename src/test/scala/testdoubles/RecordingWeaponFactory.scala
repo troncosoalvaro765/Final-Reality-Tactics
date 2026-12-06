@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package TestDoubles
+package testdoubles
 
 import factories.weapons.{WeaponFactory, WeaponType}
 import items.weapons.Weapon

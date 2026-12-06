@@ -6,7 +6,7 @@ import controller.observer.{DefeatedSignal, Observer, Subject}
 import entities.Entity
 import entities.characters.nonMagical.Knight
 import map.Tile
-import TestDoubles.*
+import testdoubles.*
 import munit.FunSuite
 
 import scala.collection.mutable.ArrayBuffer

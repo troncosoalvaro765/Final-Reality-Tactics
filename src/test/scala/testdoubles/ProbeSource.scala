@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package TestDoubles
+package testdoubles
 
 import actions.Action
 import actions.actionSystem.Target

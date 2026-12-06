@@ -15,7 +15,7 @@ import items.weapons.basic.Sword
 import items.weapons.magical.Staff
 import map.{GameMap, Tile}
 import cl.uchile.dcc.TestSetup
-import TestDoubles.{PlainSource, ProbeSource, ProbeTarget}
+import testdoubles.{PlainSource, ProbeSource, ProbeTarget}
 
 import munit.FunSuite
 

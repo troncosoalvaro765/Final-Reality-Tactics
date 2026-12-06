@@ -8,7 +8,7 @@ import controller.{GameController, Player, TurnScheduler}
 import controller.observer.DefeatedSignal
 import entities.{Enemy, Entity}
 import entities.characters.{Character, MagicalCharacter}
-import entities.characters.magical.{BlackMage}
+import entities.characters.magical.BlackMage
 import entities.characters.nonMagical.{Archer, Knight, Thief}
 import exceptions.{InsufficientManaException, InvalidActionException, InvalidMoveException,
   InvalidTargetException, ItemNotInInventoryException, NoWeaponException}
@@ -22,7 +22,7 @@ import items.weapons.Weapon
 import items.weapons.basic.{Dagger, Sword}
 import items.weapons.magical.Staff
 import map.GameMap
-import TestDoubles.*
+import testdoubles.*
 
 import munit.FunSuite
 

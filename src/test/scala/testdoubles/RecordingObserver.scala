@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package TestDoubles
+package testdoubles
 
 import controller.observer.{Observer, Subject}
 
