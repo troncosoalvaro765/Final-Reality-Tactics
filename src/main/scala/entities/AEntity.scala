@@ -3,7 +3,7 @@ package entities
 
 import items.weapons.Weapon
 
-import cl.uchile.dcc.exceptions.{DefeatedEntityException, GameplayExceptions, InvalidMoveException, NoHealthException}
+import cl.uchile.dcc.exceptions.{DefeatedEntityException, InvalidMoveException, NoHealthException}
 import cl.uchile.dcc.actions.Action
 import cl.uchile.dcc.actions.actionSystem.{Source, Target}
 import cl.uchile.dcc.actions.itemActions.{EquipWeapon, ItemAction, UsePotion}

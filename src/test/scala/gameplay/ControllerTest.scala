@@ -22,7 +22,7 @@ import items.weapons.Weapon
 import items.weapons.basic.{Dagger, Sword}
 import items.weapons.magical.Staff
 import map.GameMap
-import cl.uchile.dcc.{RecordingPotionFactory, RecordingWeaponFactory, TestSetup}
+import TestDoubles.*
 
 import munit.FunSuite
 
